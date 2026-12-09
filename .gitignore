@@ -1,0 +1,7 @@
+node_modules
+.wrangler
+contracts/out
+contracts/cache
+contracts/lib
+.secrets
+.env*

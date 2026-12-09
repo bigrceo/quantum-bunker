@@ -1,0 +1,9 @@
+{
+  "name": "bunker-ely",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/app.ts --bundle --minify --format=iife --target=es2020 --outfile=public/app.js"
+  },
+  "dependencies": { "viem": "^2.21.0" },
+  "devDependencies": { "esbuild": "^0.24.0", "wrangler": "^4.0.0" }
+}

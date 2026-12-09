@@ -1,0 +1,162 @@
+// Quantum Bunker app. Everything runs in the browser: reads go to the Elysium RPC,
+// writes go through the visitor's wallet. The vault key never leaves this page.
+import { createPublicClient, createWalletClient, custom, http, parseAbi, formatUnits, parseUnits, bytesToHex, hexToBytes, type Hex, type Address } from "viem";
+import { keygen, sign, sigToHex, withdrawDigest } from "./wots";
+
+declare global { interface Window { BRAND: any; ethereum?: any } }
+const B = window.BRAND;
+const CHAIN = { id: B.chainId, name: "Elysium", nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 }, rpcUrls: { default: { http: [B.rpc] } } } as const;
+const ZERO = "0x0000000000000000000000000000000000000000" as Address;
+const pub = createPublicClient({ chain: CHAIN as any, transport: http(B.rpc) });
+
+const bunkerAbi = parseAbi([
+  "function canaryDead() view returns (bool)", "function armedCount() view returns (uint256)", "function baseline() view returns (uint256)",
+  "function arm(bytes32 vaultId, address[] tokens)", "function disarm()", "function bunkerNow(bytes32 vaultId, address[] tokens)",
+  "function escapeOf(address user) view returns (bytes32 vaultId, address[] tokens, uint64 armedAt)",
+]);
+const vaultAbi = parseAbi([
+  "function balance(bytes32 vaultId, address token) view returns (uint256)", "function spent(bytes32 vaultId) view returns (bool)",
+  "function deposit(bytes32 vaultId) payable", "function depositToken(bytes32 vaultId, address token, uint256 amount)",
+  "function withdraw(bytes32 vaultId, address token, address recipient, uint256 amount, bytes32 nextVaultId, bytes24[34] sig)",
+]);
+const ercAbi = parseAbi([
+  "function balanceOf(address) view returns (uint256)", "function allowance(address,address) view returns (uint256)",
+  "function approve(address,uint256) returns (bool)", "function symbol() view returns (string)", "function decimals() view returns (uint8)",
+]);
+
+const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
+const set = (id: string, t: string) => { const e = $(id); if (e) e.textContent = t; };
+const show = (id: string, on: boolean) => { const e = $(id); if (e) (e as any).hidden = !on; };
+const short = (a: string) => a.slice(0, 6) + "…" + a.slice(-4);
+const fmt = (v: bigint, d = 18, p = 4) => { const n = Number(formatUnits(v, d)); return n === 0 ? "0" : n < 0.0001 ? "<0.0001" : n.toLocaleString("en-US", { maximumFractionDigits: p }); };
+
+// ---------------------------------------------------------------- canary (every page)
+async function canary() {
+  try {
+    const [bal, dead, armed, nonce] = await Promise.all([
+      pub.getBalance({ address: B.canary }), pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "canaryDead" }),
+      pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "armedCount" }), pub.getTransactionCount({ address: B.canary }),
+    ]);
+    document.documentElement.dataset.canary = dead ? "dead" : "alive";
+    for (const e of document.querySelectorAll("[data-canary-state]")) e.textContent = dead ? "The canary has moved" : "The canary is alive";
+    for (const e of document.querySelectorAll("[data-canary-sub]")) e.textContent = dead ? "Classical keys are broken. Armed wallets can be evacuated now." : (nonce === 0 ? "Its key was destroyed. It has never sent a transaction." : `${nonce} transactions sent.`);
+    for (const e of document.querySelectorAll("[data-canary-bal]")) e.textContent = fmt(bal as bigint, 18, 3) + " HYPE";
+    for (const e of document.querySelectorAll<HTMLElement>("[data-armed]")) { const n = Number(armed); e.hidden = n === 0; const b = e.querySelector("b"); if (b) b.textContent = String(n); }
+    last = Date.now();
+  } catch { /* RPC hiccup: keep the last reading */ }
+}
+let last = 0;
+setInterval(() => { for (const e of document.querySelectorAll("[data-canary-ago]")) e.textContent = last ? `checked ${Math.max(1, Math.round((Date.now() - last) / 1000))}s ago` : "reading Elysium…"; }, 1000);
+canary(); setInterval(canary, 15000);
+
+// ---------------------------------------------------------------- keyring
+type Rec = { index: number; vaultId: Hex; spent?: boolean };
+type Ring = { seed: Hex; next: number; vaults: Rec[] };
+const KEY = "bunker:keyring:v1";
+const load = (): Ring | null => { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch { return null; } };
+const save = (k: Ring) => localStorage.setItem(KEY, JSON.stringify(k));
+const mint = (k: Ring): Rec => { const index = k.next; const { pkHash } = keygen(hexToBytes(k.seed), index); const r = { index, vaultId: pkHash }; k.vaults.push(r); k.next = index + 1; save(k); return r; };
+const active = (k: Ring) => [...k.vaults].reverse().find((v) => !v.spent) || null;
+
+// ---------------------------------------------------------------- app page
+if ($("app")) (async () => {
+  let acct: Address | null = null; let ring = load();
+  const msg = (t: string, bad = false) => { const e = $("msg"); if (e) { e.textContent = t; e.dataset.bad = bad ? "1" : ""; } };
+  const wallet = () => createWalletClient({ chain: CHAIN as any, transport: custom(window.ethereum) });
+  const tokens = (): Address[] => { const raw = (($("tokens") as HTMLTextAreaElement)?.value || "").split(/[\s,]+/).filter((x) => /^0x[0-9a-fA-F]{40}$/.test(x)); return [...new Set(raw)] as Address[]; };
+
+  async function tx(label: string, f: () => Promise<Hex>) {
+    try { msg(label + ": confirm in your wallet…"); const h = await f(); msg(label + ": waiting for Elysium…"); await pub.waitForTransactionReceipt({ hash: h }); msg(label + " done."); const a = $("lasttx") as HTMLAnchorElement | null; if (a) { a.href = `${B.explorer}/tx/${h}`; a.textContent = "View transaction ↗"; a.hidden = false; } await refresh(); canary(); }
+    catch (e: any) { msg((e?.shortMessage || e?.message || "Transaction failed").slice(0, 160), true); }
+  }
+
+  async function connect() {
+    if (!window.ethereum) return msg("No wallet found. Open this page in a wallet browser (MetaMask, Rabby).", true);
+    try {
+      const [a] = await window.ethereum.request({ method: "eth_requestAccounts" }); acct = a;
+      const hex = "0x" + B.chainId.toString(16);
+      try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+      catch { await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: "Elysium", nativeCurrency: CHAIN.nativeCurrency, rpcUrls: [B.rpc], blockExplorerUrls: [B.explorer] }] }); }
+      msg(""); await refresh();
+    } catch (e: any) { msg((e?.message || "Connection refused").slice(0, 140), true); }
+  }
+
+  async function refresh() {
+    ring = load(); const v = ring ? active(ring) : null;
+    show("step-key", !v); show("step-vault", !!v);
+    set("connect", acct ? short(acct) : "Connect wallet");
+    if (!v) return;
+    set("vaultId", short(v.vaultId)); ($("vaultId") as HTMLElement).title = v.vaultId;
+    const toks = [B.usdc as Address, ...tokens().filter((t) => t.toLowerCase() !== B.usdc.toLowerCase())];
+    const hype = await pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "balance", args: [v.vaultId, ZERO] }) as bigint;
+    const rows: string[] = [`<li><span>HYPE</span><b>${fmt(hype)}</b></li>`];
+    for (const t of toks) { try { const [bal, sym, dec] = await Promise.all([pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "balance", args: [v.vaultId, t] }) as Promise<bigint>, pub.readContract({ address: t, abi: ercAbi, functionName: "symbol" }) as Promise<string>, pub.readContract({ address: t, abi: ercAbi, functionName: "decimals" }) as Promise<number>]); if (bal > 0n || t === B.usdc) rows.push(`<li><span>${sym}</span><b>${fmt(bal, dec)}</b></li>`); } catch { /* not an ERC-20 */ } }
+    const el = $("vaultRows"); if (el) el.innerHTML = rows.join("");
+    if (acct) {
+      const [vid, , at] = await pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [acct] }) as [Hex, Address[], bigint];
+      const armed = at > 0n; set("armState", armed ? `Armed since ${new Date(Number(at) * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })} → vault ${short(vid)}` : "Not armed yet");
+      show("disarm", armed);
+    }
+  }
+
+  $("connect")?.addEventListener("click", connect);
+  $("newKey")?.addEventListener("click", () => {
+    const b = new Uint8Array(32); crypto.getRandomValues(b);
+    ring = ring || { seed: bytesToHex(b), next: 0, vaults: [] }; mint(ring);
+    backup(); refresh(); msg("Vault key created in this browser. The backup file just downloaded: keep it offline.");
+  });
+  const backup = () => { if (!ring) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 1, app: "quantum-bunker", chain: B.chainId, ...ring }, null, 2)], { type: "application/json" })); a.download = "quantum-bunker-backup.json"; a.click(); };
+  $("backup")?.addEventListener("click", backup);
+  $("restore")?.addEventListener("change", async (e) => { try { const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return; const j = JSON.parse(await f.text()); if (!/^0x[0-9a-f]{64}$/i.test(j.seed)) throw 0; save({ seed: j.seed, next: j.next ?? 0, vaults: j.vaults ?? [] }); msg("Backup restored."); refresh(); } catch { msg("That file is not a Quantum Bunker backup.", true); } });
+
+  $("deposit")?.addEventListener("click", async () => {
+    if (!acct) return connect(); const v = ring && active(ring); if (!v) return;
+    const amt = (($("amt") as HTMLInputElement).value || "").trim(); if (!(Number(amt) > 0)) return msg("Enter an amount of HYPE.", true);
+    await tx("Deposit", () => wallet().writeContract({ account: acct!, chain: CHAIN as any, address: B.vault, abi: vaultAbi, functionName: "deposit", args: [v.vaultId], value: parseUnits(amt, 18) }));
+  });
+
+  async function approveAll(list: Address[]) {
+    for (const t of list) {
+      const al = await pub.readContract({ address: t, abi: ercAbi, functionName: "allowance", args: [acct!, B.bunker] }) as bigint;
+      if (al > 2n ** 200n) continue;
+      const sym = await pub.readContract({ address: t, abi: ercAbi, functionName: "symbol" }).catch(() => "token");
+      await tx(`Approve ${sym}`, () => wallet().writeContract({ account: acct!, chain: CHAIN as any, address: t, abi: ercAbi, functionName: "approve", args: [B.bunker, 2n ** 256n - 1n] }));
+    }
+  }
+  $("arm")?.addEventListener("click", async () => {
+    if (!acct) return connect(); const v = ring && active(ring); if (!v) return;
+    const list = tokens(); if (!list.length) return msg("Add at least one token address to protect.", true);
+    await approveAll(list);
+    await tx("Arm", () => wallet().writeContract({ account: acct!, chain: CHAIN as any, address: B.bunker, abi: bunkerAbi, functionName: "arm", args: [v.vaultId, list] }));
+  });
+  $("disarm")?.addEventListener("click", () => acct && tx("Disarm", () => wallet().writeContract({ account: acct!, chain: CHAIN as any, address: B.bunker, abi: bunkerAbi, functionName: "disarm" })));
+  $("now")?.addEventListener("click", async () => {
+    if (!acct) return connect(); const v = ring && active(ring); if (!v) return;
+    const list = tokens(); if (!list.length) return msg("Add at least one token address to evacuate.", true);
+    await approveAll(list);
+    await tx("Bunker now", () => wallet().writeContract({ account: acct!, chain: CHAIN as any, address: B.bunker, abi: bunkerAbi, functionName: "bunkerNow", args: [v.vaultId, list] }));
+  });
+
+  // Withdraw: the vault key signs once, then the rest rolls into a fresh vault.
+  $("withdraw")?.addEventListener("click", async () => {
+    if (!acct) return connect(); if (!ring) return; const v = active(ring); if (!v) return;
+    const tokIn = (($("wtoken") as HTMLInputElement).value || "").trim(); const token = (/^0x[0-9a-fA-F]{40}$/.test(tokIn) ? tokIn : ZERO) as Address;
+    const amtS = (($("wamt") as HTMLInputElement).value || "").trim(); if (!(Number(amtS) > 0)) return msg("Enter an amount to withdraw.", true);
+    const dec = token === ZERO ? 18 : await pub.readContract({ address: token, abi: ercAbi, functionName: "decimals" }) as number;
+    const amount = parseUnits(amtS, dec);
+    const bal = await pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "balance", args: [v.vaultId, token] }) as bigint;
+    if (amount > bal) return msg("The vault holds less than that.", true);
+    const k = ring; const nextIndex = k.next; const next = keygen(hexToBytes(k.seed), nextIndex).pkHash;
+    const digest = withdrawDigest({ chainId: BigInt(B.chainId), vault: B.vault, vaultId: v.vaultId, token, recipient: acct, amount, nextVaultId: next });
+    const sig = sigToHex(sign(keygen(hexToBytes(k.seed), v.index).secrets, digest));
+    // Record the successor before sending: a one-time key must never sign twice.
+    k.vaults.push({ index: nextIndex, vaultId: next }); k.next = nextIndex + 1; v.spent = true; save(k); backup();
+    await tx("Withdraw", () => wallet().writeContract({ account: acct!, chain: CHAIN as any, address: B.vault, abi: vaultAbi, functionName: "withdraw", args: [v.vaultId, token, acct!, amount, next, sig as any] }));
+    const stillOpen = !(await pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "spent", args: [v.vaultId] }));
+    // Not sent or reverted: the old vault still holds the funds, so it stays the active one.
+    if (stillOpen) { v.spent = false; k.vaults = k.vaults.filter((x) => x.index !== nextIndex); save(k); refresh(); }
+  });
+  $("tokens")?.addEventListener("change", refresh);
+  window.ethereum?.on?.("accountsChanged", (a: string[]) => { acct = (a[0] as Address) || null; refresh(); });
+  refresh();
+})();

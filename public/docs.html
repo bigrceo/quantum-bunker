@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Docs</title>
+<meta name="description" content="How the quantum canary, the bunker and the post-quantum vault work on Elysium, with the on-chain proof.">
+<meta property="og:title" content="The quantum bunker for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://bunker-ely.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
+<link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1"><link rel="stylesheet" href="/bunker.css?v=1"><script src="/brand.js?v=1"></script></head><body>
+<header data-nav></header>
+<div class="wrap" style="padding-top:130px"><span class="label">Docs</span><h1 style="font-size:clamp(38px,5vw,64px);letter-spacing:-.045em;font-weight:600;margin:14px 0 0">How the bunker works, exactly.</h1>
+<div class="docs"><aside><a href="#overview">Overview</a><a href="#canary">The canary</a><a href="#arm">Arming</a><a href="#vault">The vault</a><a href="#proof">On-chain proof</a><a href="#contracts">Contracts</a><a href="#owner">What nobody can do</a><a href="#risks">Risks</a></aside>
+<article>
+<h2 id="overview">Overview</h2>
+<p>Quantum Bunker is a post-quantum vault for Hyperliquid bags on Elysium (chain 99901). Every wallet today is guarded by one elliptic-curve key. A large enough quantum computer can derive that key from what the chain already shows. Quantum Bunker gives you a vault that opens only with a hash-based signature, and an automatic way to move your tokens there the day elliptic-curve keys stop being safe.</p>
+
+<h2 id="canary">The canary</h2>
+<p>The canary is a normal wallet on Elysium that holds HYPE. Its private key was destroyed when it was created, so no one can sign for it. The bunker contract recorded its balance as a baseline. If the balance ever drops below that baseline, the only explanation is that someone derived the key: <code>canaryDead()</code> turns true, for good.</p>
+<p>Anyone can send more HYPE to the canary and call <code>refreshBaseline()</code>. The baseline can go up, never down. A bigger bait is a stronger signal.</p>
+<p>Canary wallet: <a data-x="canary" target="_blank" rel="noopener" style="color:#fff"></a></p>
+
+<h2 id="arm">Arming</h2>
+<p>Arming is one transaction: <code>arm(vaultId, tokens)</code>. It records which of your ERC-20 tokens should be evacuated and which vault receives them. You also approve the bunker for each token. Until the canary moves, the bunker cannot use that approval for anyone but you, and only to deposit into the vault you named.</p>
+<p>Once the canary has moved, anyone may call <code>fire(yourAddress)</code>. Your approved tokens are pulled and deposited into your vault. You can also call <code>bunkerNow</code> yourself at any time, canary or not, and <code>disarm</code> whenever you want.</p>
+<p>Native HYPE has no approval mechanism. To protect it, deposit it into your vault directly.</p>
+
+<h2 id="vault">The vault</h2>
+<p>A vault is identified by the hash of a WOTS public key (Winternitz one-time signature, 34 chains of 24 bytes). WOTS relies only on hash functions, which quantum computers do not break the way they break elliptic curves. To withdraw, your browser signs the exact withdrawal (chain, vault, token, recipient, amount, next vault) and the contract checks the signature on chain.</p>
+<p>A WOTS key signs once. Every withdrawal names a next vault with a fresh key, and whatever stays in the vault rolls there in the same transaction. The app handles this for you and downloads a new backup each time.</p>
+<p>The key is generated in your browser, stored in your browser, and written to the backup file. It is never sent anywhere.</p>
+
+<h2 id="proof">On-chain proof</h2>
+<p>These transactions were made on Elysium on December 3, 2026. Open them on the explorer.</p>
+<table class="px num">
+<tr><td>Canary funded with 0.02 HYPE</td><td><a data-tx="0xe0e0d5022509245f0f40d73a9b1491b70e1c0778ec45409b6690b68146e94e2c" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>QVault deployed</td><td><a data-tx="0x1fc5f88582afbd21e1a17769d81f74ff68b9d68531ec438921d57586e6cb3b34" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>QBunker deployed</td><td><a data-tx="0x5eb0f980ec58e05889f2d88792a86a1c6e4d1fcba005d512506b19a4dd1ba7d2" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Deposit into a vault</td><td><a data-tx="0x2efd158097afe97846c10db7c861c5c198c88c8a94121e36ed6f9c12cca977fa" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Withdrawal with a post-quantum signature (523,677 gas)</td><td><a data-tx="0x8a34e9bf83dffaa9b0e11fb26526dd6dbe98305d02bb30eea4cfaec21af32c42" target="_blank" rel="noopener"></a></td></tr>
+</table>
+<p>The same signature sent a second time is rejected by the contract: the vault is marked spent after its first withdrawal.</p>
+
+<h2 id="contracts">Contracts</h2>
+<table class="px num">
+<tr><td>QBunker (canary watch, arm, escape)</td><td><a data-x="bunker" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>QVault (post-quantum vaults)</td><td><a data-x="vault" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Canary wallet</td><td><a data-x="canary" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Source code</td><td><a data-x="github" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+</table>
+
+<h2 id="owner">What nobody can do</h2>
+<ul>
+<li>The contracts have no owner, no upgrade path and no pause. They were deployed from a throwaway wallet.</li>
+<li>No function moves a vault balance without a valid signature from that vault's key.</li>
+<li>An escape cannot be sent anywhere but the vault recorded by the wallet owner.</li>
+<li>The canary baseline cannot be lowered.</li>
+</ul>
+
+<h2 id="risks">Risks</h2>
+<ul>
+<li>Lost key: if you lose both this browser's storage and the backup file, the vault cannot be opened by anyone.</li>
+<li>One-time keys: never restore an old backup after a withdrawal. Signing twice with the same key weakens it.</li>
+<li>Contract: the code is public, tested and verified, and it has not been audited.</li>
+<li>Approvals: arming leaves an approval on each token for the bunker contract. Disarm and revoke if you stop using it.</li>
+<li>Scope: the escape covers standard ERC-20 tokens. Fee-on-transfer tokens and native HYPE are not moved automatically.</li>
+<li>The canary proves a key was derived on this chain. It cannot tell you about an attack that never touches it.</li>
+</ul>
+</article></div></div>
+<footer data-site></footer>
+<script src="/app.js?v=1"></script><script src="/site.js?v=1"></script><script src="/motion.js?v=1"></script></body></html>
