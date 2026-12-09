@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BRAND · Docs</title>
 <meta name="description" content="How the quantum canary, the bunker and the post-quantum vault work on Elysium, with the on-chain proof.">
-<meta property="og:title" content="The quantum bunker for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://bunker-ely.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
+<meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://bunker-ely.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=4"><link rel="stylesheet" href="/bunker.css?v=4"><script src="/brand.js?v=4"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=5"><link rel="stylesheet" href="/bunker.css?v=5"><script src="/brand.js?v=5"></script></head><body>
 <header data-nav></header>
 <div class="wrap" style="padding-top:130px"><span class="label">Docs</span><h1 style="font-size:clamp(38px,5vw,64px);letter-spacing:-.045em;font-weight:600;margin:14px 0 0">How the bunker works, exactly.</h1>
 <div class="docs"><aside><a href="#overview">Overview</a><a href="#canary">The canary</a><a href="#arm">Arming</a><a href="#vault">The vault</a><a href="#proof">On-chain proof</a><a href="#contracts">Contracts</a><a href="#owner">What nobody can do</a><a href="#risks">Risks</a></aside>
 <article>
 <h2 id="overview">Overview</h2>
-<p>Quantum Bunker is a post-quantum vault for Hyperliquid bags on Elysium (chain 99901). Every wallet today is guarded by one elliptic-curve key. A large enough quantum computer can derive that key from what the chain already shows. Quantum Bunker gives you a vault that opens only with a hash-based signature, and an automatic way to move your tokens there the day elliptic-curve keys stop being safe.</p>
+<p>Quantum Canary is a post-quantum vault for Hyperliquid bags on Elysium (chain 99901). Every wallet today is guarded by one elliptic-curve key. A large enough quantum computer can derive that key from what the chain already shows. Quantum Canary gives you a vault that opens only with a hash-based signature, and an automatic way to move your tokens there the day elliptic-curve keys stop being safe.</p>
 
 <h2 id="canary">The canary</h2>
 <p>The canary is a normal wallet on Elysium that holds HYPE. Its private key was destroyed when it was created, so no one can sign for it. The bunker contract recorded its balance as a baseline. If the balance ever drops below that baseline, the only explanation is that someone derived the key: <code>canaryDead()</code> turns true, for good.</p>
@@ -65,4 +65,4 @@
 </ul>
 </article></div></div>
 <footer data-site></footer>
-<script src="/app.js?v=4"></script><script src="/site.js?v=4"></script><script src="/motion.js?v=4"></script></body></html>
+<script src="/app.js?v=5"></script><script src="/site.js?v=5"></script><script src="/motion.js?v=5"></script></body></html>

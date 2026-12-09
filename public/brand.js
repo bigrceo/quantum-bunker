@@ -1,8 +1,8 @@
 /* Single brand config. Change name, ticker, colour, links, contract and CA here only. */
 window.BRAND={
-  name:'Quantum Bunker',
-  ticker:'BUNKER',
-  tagline:'The post-quantum bunker for Hyperliquid bags. A canary wallet watches classical keys; the day it moves, armed wallets escape to a vault only a quantum-safe signature can open.',
+  name:'Quantum Canary',
+  ticker:'CANARY',
+  tagline:'A canary wallet watches classical keys on Elysium. The day it moves, armed wallets escape to a vault only a quantum-safe signature can open.',
   accent:'#FF2E88',
   x:'',
   github:'https://github.com/bigrceo/quantum-bunker',

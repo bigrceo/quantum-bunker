@@ -1,4 +1,4 @@
-// Quantum Bunker app. Everything runs in the browser: reads go to the Elysium RPC,
+// Quantum Canary app. Everything runs in the browser: reads go to the Elysium RPC,
 // writes go through the visitor's wallet. The vault key never leaves this page.
 import { createPublicClient, createWalletClient, custom, http, parseAbi, formatUnits, parseUnits, bytesToHex, hexToBytes, type Hex, type Address } from "viem";
 import { keygen, sign, sigToHex, withdrawDigest } from "./wots";
@@ -107,7 +107,7 @@ if ($("app")) (async () => {
   });
   const backup = () => { if (!ring) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 1, app: "quantum-bunker", chain: B.chainId, ...ring }, null, 2)], { type: "application/json" })); a.download = "quantum-bunker-backup.json"; a.click(); };
   $("backup")?.addEventListener("click", backup);
-  $("restore")?.addEventListener("change", async (e) => { try { const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return; const j = JSON.parse(await f.text()); if (!/^0x[0-9a-f]{64}$/i.test(j.seed)) throw 0; save({ seed: j.seed, next: j.next ?? 0, vaults: j.vaults ?? [] }); msg("Backup restored."); refresh(); } catch { msg("That file is not a Quantum Bunker backup.", true); } });
+  $("restore")?.addEventListener("change", async (e) => { try { const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return; const j = JSON.parse(await f.text()); if (!/^0x[0-9a-f]{64}$/i.test(j.seed)) throw 0; save({ seed: j.seed, next: j.next ?? 0, vaults: j.vaults ?? [] }); msg("Backup restored."); refresh(); } catch { msg("That file is not a Quantum Canary backup.", true); } });
 
   $("deposit")?.addEventListener("click", async () => {
     if (!acct) return connect(); const v = ring && active(ring); if (!v) return;
