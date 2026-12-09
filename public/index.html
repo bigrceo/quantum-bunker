@@ -4,7 +4,7 @@
 <meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="preload" as="image" href="/img/hero.jpg"><link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7"><link rel="stylesheet" href="/bunker.css?v=7"><script src="/brand.js?v=7"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=8"><link rel="stylesheet" href="/bunker.css?v=8"><script src="/brand.js?v=8"></script></head><body>
 <header data-nav></header>
 <div class="hero">
   <video id="hv" src="/loop.mp4" poster="/img/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -25,6 +25,8 @@
     <li><span>Canary wallet</span><a data-x="canary" target="_blank" rel="noopener"></a></li>
     <li><span>Bait it holds</span><b data-canary-bal>…</b></li>
     <li data-armed hidden><span>Wallets armed</span><b></b></li>
+    <li><span>Transactions it has sent</span><b data-canary-tx>…</b></li>
+    <li><span>Elysium block</span><b data-canary-block>…</b></li>
     <li><span>Last reading</span><b data-canary-ago>reading Elysium…</b></li>
   </ul>
 </section>
@@ -38,9 +40,9 @@
     <div class="stick blurin"><img src="/img/vault.jpg" alt="" loading="lazy"></div>
     <div class="steps2">
       <div class="blurin"><i>01</i><h3>Open your vault</h3><p>Your browser creates a hash-based key (WOTS), the family of signatures quantum computers do not break. The vault id is its fingerprint. Nothing is uploaded.</p></div>
-      <div class="blurin"><i>02</i><h3>Arm your wallet</h3><p>Pick the tokens to protect and approve the bunker. They stay in your wallet, tradable as usual, until the canary moves.</p></div>
+      <div class="blurin"><i>02</i><h3>Arm your wallet</h3><p>Pick the tokens to protect and approve the contract. They stay in your wallet, tradable as usual, until the canary moves.</p></div>
       <div class="blurin"><i>03</i><h3>Escape, automatically</h3><p>Once the canary moves, anyone can trigger your escape. Your tokens go to your vault and nowhere else: the destination is fixed on chain when you arm.</p></div>
-      <div class="blurin"><i>04</i><h3>Or bunker now</h3><p>Do not want to wait for the canary? Move your tokens into the vault today, in one transaction.</p></div>
+      <div class="blurin"><i>04</i><h3>Or escape now</h3><p>Do not want to wait for the canary? Move your tokens into the vault today, in one transaction.</p></div>
     </div>
   </div>
 </section>
@@ -55,19 +57,39 @@
   </ul>
 </section>
 
+<section id="build">
+  <div class="shead blurin"><div><span class="label">A primitive, not an app</span><h2>One call. Any contract can read the canary.</h2></div><p class="lead">The canary is public state on Elysium. A wallet, a vault or a lending market can pause, exit or warn the moment classical keys fall.</p></div>
+  <div class="build">
+    <div class="blurin"><pre class="snip">interface ICanary {
+  function canaryDead() external view returns (bool);
+}
+
+ICanary constant CANARY =
+  ICanary(<span data-addr="bunker"></span>);
+
+modifier whileKeysHold() {
+  require(!CANARY.canaryDead(), "keys are broken");
+  _;
+}</pre><p class="trust" style="margin-top:18px"><a data-x="bunker" target="_blank" rel="noopener">Read the contract ↗</a><a data-x="github" target="_blank" rel="noopener">Source ↗</a></p></div>
+    <form id="chk" class="chk blurin"><h3>Is a wallet armed?</h3><p>Paste any Elysium address. The answer is read from the contract in your browser.</p>
+      <div class="chk-row"><input id="chkAddr" placeholder="0x…" autocomplete="off" spellcheck="false" aria-label="Wallet address"><button class="btn" type="submit">Check</button></div>
+      <p id="chkOut" class="chk-out" aria-live="polite"></p></form>
+  </div>
+</section>
+
 <section id="faq">
   <div class="shead blurin"><div><span class="label">Questions</span><h2>The exact rules.</h2></div><p class="lead">Short answers. The docs have the long ones.</p></div>
   <div class="faq blurin">
-    <details><summary>What happens to my tokens while I am armed?</summary><p>Nothing. They stay in your wallet. Arming records where they should go and gives the bunker an approval it can only use to move them into your own vault.</p></details>
-    <details><summary>Who can trigger my escape?</summary><p>Anyone, but only after the canary has moved. Before that, the call reverts. You can also evacuate yourself at any time with Bunker now.</p></details>
+    <details><summary>What happens to my tokens while I am armed?</summary><p>Nothing. They stay in your wallet. Arming records where they should go and gives the contract an approval it can only use to move them into your own vault.</p></details>
+    <details><summary>Who can trigger my escape?</summary><p>Anyone, but only after the canary has moved. Before that, the call reverts. You can also evacuate yourself at any time with Escape now.</p></details>
     <details><summary>What if I lose the vault key?</summary><p>Then nobody can open the vault, including us. The key lives in your browser and in the backup file you download. Keep that file offline.</p></details>
     <details><summary>Does it protect native HYPE?</summary><p>The automatic escape moves ERC-20 tokens you approved. Native HYPE cannot be approved, so you deposit it into your vault yourself.</p></details>
     <details><summary>Is the code audited?</summary><p>No. It is open source, tested and verified on the explorer, and it has not been audited. Start with an amount you can afford to lock.</p></details>
-    <details><summary>What does the token do?</summary><p>$<span data-brand="ticker">CANARY</span> is the project's coin. The bunker itself is free and does not need the token.</p></details>
+    <details><summary>What does the token do?</summary><p>$<span data-brand="ticker">CANARY</span> is the project's coin. Arming, the vault and the canary are free and do not need the token.</p></details>
   </div>
   <p data-ca hidden>$<span data-brand="ticker">CANARY</span> contract · <span id="caValue"></span></p>
 </section>
 <div class="cta blurin"><img src="/img/ribbon.jpg" alt="" loading="lazy"><h2>Arm it before you need it.</h2><p>Two minutes, one approval per token. Your bags stay in your wallet until the canary moves.</p><div><a class="btn" href="/app">Arm your wallet →</a></div></div>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=7"></script><script src="/site.js?v=7"></script><script src="/motion.js?v=7"></script></body></html>
+<script src="/app.js?v=8"></script><script src="/site.js?v=8"></script><script src="/motion.js?v=8"></script></body></html>

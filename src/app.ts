@@ -33,21 +33,37 @@ const fmt = (v: bigint, d = 18, p = 4) => { const n = Number(formatUnits(v, d));
 // ---------------------------------------------------------------- canary (every page)
 async function canary() {
   try {
-    const [bal, dead, armed, nonce] = await Promise.all([
+    const [bal, dead, armed, nonce, block] = await Promise.all([
       pub.getBalance({ address: B.canary }), pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "canaryDead" }),
-      pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "armedCount" }), pub.getTransactionCount({ address: B.canary }),
+      pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "armedCount" }), pub.getTransactionCount({ address: B.canary }), pub.getBlockNumber(),
     ]);
     document.documentElement.dataset.canary = dead ? "dead" : "alive";
     for (const e of document.querySelectorAll("[data-canary-state]")) e.textContent = dead ? "The canary has moved" : "The canary is alive";
     for (const e of document.querySelectorAll("[data-canary-sub]")) e.textContent = dead ? "Classical keys are broken. Armed wallets can be evacuated now." : (nonce === 0 ? "Its key was destroyed. It has never sent a transaction." : `${nonce} transactions sent.`);
     for (const e of document.querySelectorAll("[data-canary-bal]")) e.textContent = fmt(bal as bigint, 18, 3) + " HYPE";
     for (const e of document.querySelectorAll<HTMLElement>("[data-armed]")) { const n = Number(armed); e.hidden = n === 0; const b = e.querySelector("b"); if (b) b.textContent = String(n); }
+    for (const e of document.querySelectorAll("[data-canary-block]")) e.textContent = Number(block).toLocaleString("en-US");
+    for (const e of document.querySelectorAll("[data-canary-tx]")) e.textContent = String(nonce);
     last = Date.now();
   } catch { /* RPC hiccup: keep the last reading */ }
 }
 let last = 0;
 setInterval(() => { for (const e of document.querySelectorAll("[data-canary-ago]")) e.textContent = last ? `checked ${Math.max(1, Math.round((Date.now() - last) / 1000))}s ago` : "reading Elysium…"; }, 1000);
 canary(); setInterval(canary, 15000);
+
+// ---------------------------------------------------------------- check any wallet (home)
+$("chk")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = (($("chkAddr") as HTMLInputElement).value || "").trim(), out = $("chkOut")!;
+  if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { out.textContent = "That is not a wallet address."; return; }
+  out.textContent = "Reading Elysium…";
+  try {
+    const [vid, tokens, at] = await pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [a as Address] }) as [Hex, Address[], bigint];
+    if (!at || at === 0n) { out.textContent = "Not armed. If the canary moves, this wallet stays where it is."; return; }
+    const d = new Date(Number(at) * 1000).toISOString().slice(0, 10);
+    out.textContent = `Armed since ${d}. ${tokens.length} token${tokens.length === 1 ? "" : "s"} will escape to vault ${short(vid)}.`;
+  } catch { out.textContent = "Elysium did not answer. Try again."; }
+});
 
 // ---------------------------------------------------------------- keyring
 type Rec = { index: number; vaultId: Hex; spent?: boolean };
