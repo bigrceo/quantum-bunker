@@ -89,9 +89,9 @@ if ($("app")) (async () => {
     set("vaultId", short(v.vaultId)); ($("vaultId") as HTMLElement).title = v.vaultId;
     const toks = [B.usdc as Address, ...tokens().filter((t) => t.toLowerCase() !== B.usdc.toLowerCase())];
     const hype = await pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "balance", args: [v.vaultId, ZERO] }) as bigint;
-    const rows: string[] = [`<li><span>HYPE</span><b>${fmt(hype)}</b></li>`];
-    for (const t of toks) { try { const [bal, sym, dec] = await Promise.all([pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "balance", args: [v.vaultId, t] }) as Promise<bigint>, pub.readContract({ address: t, abi: ercAbi, functionName: "symbol" }) as Promise<string>, pub.readContract({ address: t, abi: ercAbi, functionName: "decimals" }) as Promise<number>]); if (bal > 0n || t === B.usdc) rows.push(`<li><span>${sym}</span><b>${fmt(bal, dec)}</b></li>`); } catch { /* not an ERC-20 */ } }
-    const el = $("vaultRows"); if (el) el.innerHTML = rows.join("");
+    const rows: string[] = hype > 0n ? [`<li><span>HYPE</span><b>${fmt(hype)}</b></li>`] : [];
+    for (const t of toks) { try { const [bal, sym, dec] = await Promise.all([pub.readContract({ address: B.vault, abi: vaultAbi, functionName: "balance", args: [v.vaultId, t] }) as Promise<bigint>, pub.readContract({ address: t, abi: ercAbi, functionName: "symbol" }) as Promise<string>, pub.readContract({ address: t, abi: ercAbi, functionName: "decimals" }) as Promise<number>]); if (bal > 0n) rows.push(`<li><span>${sym}</span><b>${fmt(bal, dec)}</b></li>`); } catch { /* not an ERC-20 */ } }
+    const el = $("vaultRows"); if (el) el.innerHTML = rows.length ? rows.join("") : "<li><span>Empty until your first deposit or escape</span></li>";
     if (acct) {
       const [vid, , at] = await pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [acct] }) as [Hex, Address[], bigint];
       const armed = at > 0n; set("armState", armed ? `Armed since ${new Date(Number(at) * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })} → vault ${short(vid)}` : "Not armed yet");

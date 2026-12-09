@@ -10,3 +10,9 @@
   for (const a of document.querySelectorAll('a[data-tx]')) { a.href = `${b.explorer}/tx/${a.dataset.tx}`; if (!a.textContent.trim()) a.textContent = a.dataset.tx.slice(0, 10) + '… ↗'; }
   addEventListener('scroll', () => document.getElementById('top')?.classList.toggle('s', scrollY > 30), { passive: true });
 })();
+/* Reveal on scroll: anything marked .blurin or .reveal gets .in once it enters the viewport. */
+(() => {
+  const show = () => { for (const e of document.querySelectorAll('.blurin:not(.in),.reveal:not(.in)')) { const r = e.getBoundingClientRect(); if (r.top < innerHeight * 0.94 && r.bottom > 0) e.classList.add('in'); } };
+  addEventListener('scroll', show, { passive: true }); addEventListener('resize', show); addEventListener('load', show);
+  let n = 0; const t = setInterval(() => { show(); if (++n > 40) clearInterval(t); }, 150); show();
+})();
