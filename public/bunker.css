@@ -48,3 +48,4 @@ table.px{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}tabl
 @media(max-width:960px){.watch,.appgrid{grid-template-columns:1fr;gap:34px}.rules{grid-template-columns:1fr}.side{position:static}.hero{padding-left:18px;padding-right:18px}.watch{padding:70px 0 50px}}
 @media(max-width:420px){.hero h1{font-size:36px}}
 @media(max-width:960px){.hero{justify-content:flex-end;padding-bottom:70px;min-height:100svh}.hero video{object-position:72% 30%}.hero::before{background:linear-gradient(180deg,rgba(7,1,6,.55),transparent 22%,transparent 38%,rgba(7,1,6,.86) 62%,var(--bg))!important}}
+.hero h1 .w span,.now .w span{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}
