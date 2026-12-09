@@ -3,7 +3,7 @@ p = os.path.expanduser('~/bunker-ely/public/brand.js')
 s = open(p).read()
 i = s.index('window.BRAND={'); j = s.index('(()=>{const b=window.BRAND')
 head = '''window.BRAND={
-  name:'Quantum Canary',
+  name:'Canary',
   ticker:'CANARY',
   tagline:'A canary wallet watches classical keys on Elysium. The day it moves, armed wallets escape to a vault only a quantum-safe signature can open.',
   accent:'#FF2E88',

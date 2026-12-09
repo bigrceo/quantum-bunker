@@ -1,4 +1,4 @@
-# Quantum Canary
+# Canary
 
 The post-quantum bunker for Hyperliquid bags, on Elysium (chain 99901).
 
