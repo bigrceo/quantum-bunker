@@ -194,3 +194,11 @@ h1,h2,h3,.cx h2,.cx-hero h1,.cta h2,.card h3,.cx .panel h3,.chk h3,.cx .docs art
 .faq summary::after{color:rgba(255,255,255,.5)}
 .cx .docs article li::marker{color:rgba(255,255,255,.4)}
 @media(max-width:960px){.hero.mix{padding-top:330px;justify-content:flex-start}.hero.mix .bird{right:50%;translate:50% 0;top:78px;width:min(250px,58vw)}}
+/* CTA: the ribbon behind the words. Vault page: a small perched canary above the title. */
+.cta.pic{background:#000;isolation:isolate;position:relative;border-radius:14px}
+.cta.pic img{opacity:.85;mix-blend-mode:normal;object-position:70% 50%}
+.cta.pic::before{display:block;background:linear-gradient(90deg,rgba(0,0,0,.9) 24%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.1))}
+.perch{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 6px;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.hero.cx-hero.page-hero{padding-top:130px}
+@media(max-width:960px){.perch{width:110px;height:110px}.hero.cx-hero.page-hero{padding-top:96px}}
+.cta.pic::before{background:linear-gradient(90deg,rgba(0,0,0,.96) 36%,rgba(0,0,0,.6) 58%,rgba(0,0,0,0) 84%)}
