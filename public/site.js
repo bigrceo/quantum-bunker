@@ -9,6 +9,7 @@
   }
   for (const a of document.querySelectorAll('a[data-tx]')) { a.href = `${b.explorer}/tx/${a.dataset.tx}`; if (!a.textContent.trim()) a.textContent = a.dataset.tx.slice(0, 10) + '… ↗'; }
   for (const e of document.querySelectorAll('[data-addr]')) e.textContent = b[e.dataset.addr];
+  for (const e of document.querySelectorAll('[data-brandv]')) e.textContent = b[e.dataset.brandv];
   addEventListener('scroll', () => document.getElementById('top')?.classList.toggle('s', scrollY > 30), { passive: true });
 })();
 /* Reveal on scroll, and again each time: .in comes off once the element has fully left the viewport. */

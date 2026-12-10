@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Changelog</title>
+<meta name="description" content="What shipped in Canary, by date.">
+<meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
+<link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=32"><link rel="stylesheet" href="/bunker.css?v=32"><link rel="stylesheet" href="/cx.css?v=32"><script src="/brand.js?v=32"></script></head><body>
+<header data-nav></header>
+<div class="hero cx-hero page-hero">
+  <i class="glow g1" aria-hidden="true"></i>
+  <h1>Changelog</h1>
+  <p class="sub blurin d2">What shipped, by date. Contracts are immutable: everything after December 3 is the app around them.</p>
+</div>
+<div class="wrap cx">
+<div class="docs"><aside><a href="#v01">v0.1 · Dec 10</a><a href="#v00">Contracts · Dec 3</a></aside>
+<article>
+<h2 id="v01">v0.1 · December 10, 2026</h2>
+<ul>
+<li><b>App.</b> Three columns: a watchlist of wallets with their armed state, the live canary monitor, and a guided setup.</li>
+<li><b>Canary monitor.</b> Balance against its baseline, read from Elysium every few seconds, with a streaming table of readings.</li>
+<li><b>Watchlist.</b> Add any Elysium wallet and see whether it is armed. Kept in your browser.</li>
+<li><b>Guided setup.</b> Four steps read from real state: vault key, wallet, armed, protected.</li>
+<li><b>Integrate.</b> A page for teams that want to read the canary from a contract, an app or a terminal.</li>
+<li><b>Docs.</b> How the canary, arming and the vault work, with the on-chain proof.</li>
+</ul>
+<h2 id="v00">Contracts · December 3, 2026</h2>
+<ul>
+<li><b>QVault deployed and verified.</b> Vaults that open only with a one-time hash-based signature.</li>
+<li><b>QBunker deployed and verified.</b> Watches the canary, records who is armed, runs the escape.</li>
+<li><b>Canary funded.</b> 0.02 HYPE sent to a wallet whose key was destroyed.</li>
+<li><b>Proof on chain.</b> A deposit, a withdrawal with a post-quantum signature, and a replay the contract rejected. <a href="/docs#proof" style="color:#fff">See the transactions ↗</a></li>
+<li>No owner, no upgrade path, no pause.</li>
+</ul>
+</article></div></div>
+<footer data-site></footer>
+<script src="/app.js?v=32"></script><script src="/site.js?v=32"></script><script src="/motion.js?v=32"></script></body></html>

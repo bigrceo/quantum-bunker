@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Integrate</title>
+<meta name="description" content="Read the quantum canary from any contract, wallet or bot on Elysium. One view call, no key, no fee.">
+<meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
+<link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=32"><link rel="stylesheet" href="/bunker.css?v=32"><link rel="stylesheet" href="/cx.css?v=32"><script src="/brand.js?v=32"></script></head><body>
+<header data-nav></header>
+<div class="hero cx-hero page-hero">
+  <i class="glow g1" aria-hidden="true"></i>
+  <h1>Read the canary <em>from anything.</em></h1>
+  <p class="sub blurin d2">The canary is public state on Elysium. A wallet, a vault, a lending market or a bot can act the moment classical keys fall. No key, no fee, no permission.</p>
+</div>
+<div class="wrap cx">
+<div class="docs"><aside><a href="#what">What you can read</a><a href="#solidity">From a contract</a><a href="#js">From an app</a><a href="#cli">From a terminal</a><a href="#uses">What teams build</a><a href="#keeper">Run a keeper</a><a href="#addr">Addresses</a><a href="#talk">Work with us</a></aside>
+<article>
+<h2 id="what">What you can read</h2>
+<p>Four view functions on the watch contract. They cost nothing to call and need no account.</p>
+<table class="px num">
+<tr><td><code>canaryDead()</code></td><td>True once the canary's balance has dropped under its baseline. It never goes back to false.</td></tr>
+<tr><td><code>baseline()</code></td><td>The balance the canary must keep, in wei. It can be raised, never lowered.</td></tr>
+<tr><td><code>armedCount()</code></td><td>How many wallets are armed right now.</td></tr>
+<tr><td><code>escapeOf(address)</code></td><td>The vault, the tokens and the date a wallet armed with. Empty if it is not armed.</td></tr>
+</table>
+
+<h2 id="solidity">From a contract</h2>
+<p>Gate anything on the canary with one modifier.</p>
+<pre class="snip">interface ICanary {
+  function canaryDead() external view returns (bool);
+}
+
+ICanary constant CANARY =
+  ICanary(<span data-addr="bunker"></span>);
+
+modifier whileKeysHold() {
+  require(!CANARY.canaryDead(), "keys are broken");
+  _;
+}</pre>
+
+<h2 id="js">From an app</h2>
+<p>With viem, in a browser or a server.</p>
+<pre class="snip">import { createPublicClient, http, parseAbi } from "viem";
+
+const client = createPublicClient({
+  transport: http("<span data-brandv="rpc"></span>"),
+});
+
+const dead = await client.readContract({
+  address: "<span data-addr="bunker"></span>",
+  abi: parseAbi(["function canaryDead() view returns (bool)"]),
+  functionName: "canaryDead",
+});</pre>
+
+<h2 id="cli">From a terminal</h2>
+<pre class="snip">cast call <span data-addr="bunker"></span> \
+  "canaryDead()(bool)" \
+  --rpc-url <span data-brandv="rpc"></span></pre>
+
+<h2 id="uses">What teams build with it</h2>
+<ul>
+<li><b>Wallets</b> show a warning and block signing the moment the canary moves.</li>
+<li><b>Lending markets and vaults</b> pause new borrows or deposits with the modifier above.</li>
+<li><b>Treasuries and DAOs</b> arm their own address so their tokens escape on their own.</li>
+<li><b>Dashboards and bots</b> poll <code>canaryDead()</code> and alert their users.</li>
+</ul>
+
+<h2 id="keeper">Run a keeper</h2>
+<p>After the canary has moved, anyone may call <code>fire(address)</code> or <code>fireMany(address[])</code> to evacuate armed wallets. The tokens can only land in the vault each wallet chose. The contract pays no reward for it: a keeper pays gas to protect users, so it suits teams that already run infrastructure for their own community.</p>
+
+<h2 id="addr">Addresses</h2>
+<table class="px num">
+<tr><td>Chain</td><td>Elysium, id 99901</td></tr>
+<tr><td>Watch contract (QBunker)</td><td><a data-x="bunker" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Vaults (QVault)</td><td><a data-x="vault" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Canary wallet</td><td><a data-x="canary" target="_blank" rel="noopener"></a></td></tr>
+<tr><td>Source</td><td><a data-x="github" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+</table>
+
+<h2 id="talk">Work with us</h2>
+<p>Building a wallet, a protocol or a tool on Elysium and want the canary in it? Open an issue on <a data-x="github" target="_blank" rel="noopener" style="color:#fff">GitHub</a> with what you are building. Integrations that ship get listed on this page.</p>
+</article></div></div>
+<footer data-site></footer>
+<script src="/app.js?v=32"></script><script src="/site.js?v=32"></script><script src="/motion.js?v=32"></script></body></html>
