@@ -45,11 +45,12 @@ async function canary() {
     for (const e of document.querySelectorAll("[data-canary-block]")) e.textContent = Number(block).toLocaleString("en-US");
     for (const e of document.querySelectorAll("[data-canary-tx]")) e.textContent = String(nonce);
     last = Date.now();
+    dispatchEvent(new CustomEvent("canary", { detail: { bal: Number(formatUnits(bal as bigint, 18)), block: Number(block), dead } }));
   } catch { /* RPC hiccup: keep the last reading */ }
 }
 let last = 0;
 setInterval(() => { for (const e of document.querySelectorAll("[data-canary-ago]")) e.textContent = last ? `checked ${Math.max(1, Math.round((Date.now() - last) / 1000))}s ago` : "reading Elysium…"; }, 1000);
-canary(); setInterval(canary, 15000);
+canary(); setInterval(canary, document.querySelector('[data-monitor]') ? 4000 : 15000);
 
 // ---------------------------------------------------------------- check any wallet (home)
 $("chk")?.addEventListener("submit", async (e) => {

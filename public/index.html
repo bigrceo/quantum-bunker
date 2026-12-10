@@ -4,7 +4,7 @@
 <meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="preload" as="image" href="/img/bird.jpg"><link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=25"><link rel="stylesheet" href="/bunker.css?v=25"><link rel="stylesheet" href="/cx.css?v=25"><script src="/brand.js?v=25"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=26"><link rel="stylesheet" href="/bunker.css?v=26"><link rel="stylesheet" href="/cx.css?v=26"><script src="/brand.js?v=26"></script></head><body>
 <header data-nav></header>
 <div class="hero mix">
   <div class="bird" aria-hidden="true"><video id="hv" src="/bird.mp4" poster="/img/bird.jpg" autoplay muted loop playsinline preload="auto"></video></div>
@@ -16,19 +16,30 @@
 </div>
 <div class="wrap cx mix">
 
-<section id="canary" class="about">
-  <div class="blurin">
-    
-    <h2 data-canary-state>The canary is alive</h2>
-    <p data-canary-sub>Reading the canary from Elysium.</p>
+<section id="canary" class="mon">
+  <div class="mon-head blurin">
+    <div><h2 data-canary-state>The canary is alive</h2><p data-canary-sub>Reading the canary from Elysium.</p></div>
+    <ul class="mon-read num">
+      <li><span>Bait it holds</span><b data-canary-bal>…</b></li>
+      <li><span>Elysium block</span><b data-canary-block>…</b></li>
+      <li data-armed hidden><span>Wallets armed</span><b></b></li>
+      <li><span>Canary wallet</span><b><a data-x="canary" target="_blank" rel="noopener"></a></b></li>
+    </ul>
   </div>
-  <ul class="stats2 num blurin">
-    <li><b data-canary-bal>…</b><span>Bait it holds</span></li>
-    <li><b data-canary-block>…</b><span>Elysium block</span></li>
-    <li data-armed hidden><b></b><span>Wallets armed</span></li>
-    <li><b><a data-x="canary" target="_blank" rel="noopener"></a></b><span>Canary wallet</span></li>
-    <li><b data-canary-ago class="sm">reading Elysium…</b><span>Last reading</span></li>
-  </ul>
+  <div class="mon-chart blurin" data-monitor>
+    <svg viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="mfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2E88" stop-opacity=".34"/><stop offset="1" stop-color="#FF2E88" stop-opacity="0"/></linearGradient>
+      <linearGradient id="mfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <mask id="mmask"><rect width="1200" height="360" fill="url(#mfade)"/></mask></defs>
+      <g class="grid"></g>
+      <g mask="url(#mmask)"><path class="area" fill="url(#mfill)"/><path class="line" fill="none" stroke="#FF2E88" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g>
+      <line class="base" x1="0" x2="1200" stroke="rgba(255,255,255,.38)" stroke-width="1" stroke-dasharray="5 7" vector-effect="non-scaling-stroke"/>
+      <line class="head" y1="0" y2="360" stroke="rgba(255,255,255,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="mon-base">Baseline <b data-mon-base></b>. Below this line, a key was derived.</span>
+    <span class="mon-now"><b data-mon-bal></b><i data-canary-ago>reading Elysium…</i></span>
+    <div class="mon-axis num" data-mon-axis></div>
+  </div>
 </section>
 
 <section class="edge plain"><i class="glow g4" aria-hidden="true"></i>
@@ -92,4 +103,4 @@ modifier whileKeysHold() {
 <div class="cta pic blurin"><img src="/img/ribbon.jpg" alt="" loading="lazy"><h2>Arm it <em>before you need it.</em></h2><p>Two minutes, one approval per token. Your bags stay in your wallet until the canary moves.</p><div><a class="btn" href="/app">Arm your wallet →</a></div></div>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=25"></script><script src="/site.js?v=25"></script><script src="/motion.js?v=25"></script></body></html>
+<script src="/app.js?v=26"></script><script src="/site.js?v=26"></script><script src="/motion.js?v=26"></script></body></html>
