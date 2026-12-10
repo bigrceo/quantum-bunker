@@ -32,3 +32,9 @@
 /* The hero film never stays paused. */
 (() => { const v = document.getElementById('hv'); if (!v) return; const go = () => v.play().catch(() => {});
   v.addEventListener('pause', go); document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); }); addEventListener('focus', go); go(); })();
+/* Docs index: the section being read is marked in the side list. */
+(() => { const links = [...document.querySelectorAll('.docs aside a')]; if (!links.length) return;
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark = () => { let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s;
+    for (const a of links) a.classList.toggle('cur', a.getAttribute('href') === '#' + cur.id); };
+  addEventListener('scroll', mark, { passive: true }); mark(); })();

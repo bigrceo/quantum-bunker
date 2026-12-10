@@ -99,3 +99,37 @@ footer[data-site]{font-size:15px}
 body::before,body::after{display:none}
 .mo .cx .rule::before{display:none}
 header.top.s{border-color:transparent}
+
+/* inner pages: short glow hero, then the content */
+.hero.cx-hero.page-hero{padding:180px 30px 70px}
+.hero.cx-hero.page-hero h1{margin-bottom:18px}.page-hero p.sub{margin-bottom:0}
+/* vault: form cards on the left, a sticky reading card on the right */
+.cx .appgrid{gap:24px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:0 0 60px}
+.cx .panel,.cx .side{border-radius:20px;padding:36px;background:linear-gradient(118deg,rgba(194,23,95,.3) 0%,rgba(90,8,44,.16) 48%,rgba(255,255,255,.035) 100%);position:relative;overflow:hidden}
+.cx .panel+.panel,.cx #step-vault .panel:first-child{margin-top:24px;padding-top:36px;border-top:0}
+.cx #step-vault .panel:first-child{margin-top:24px}
+.cx .panel::after,.cx .side::after{content:"";position:absolute;inset:0;border-radius:20px;border:1px solid rgba(255,255,255,.1);-webkit-mask:linear-gradient(160deg,#000,transparent 50%);mask:linear-gradient(160deg,#000,transparent 50%);pointer-events:none}
+.cx .panel h3{font-weight:500;font-size:32px;letter-spacing:-.5px;line-height:1.28;margin:10px 0 10px}
+.cx .panel>p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.82)}
+.step{font:500 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+.cx .line input{font:400 30px Manrope,sans-serif;letter-spacing:-1px}.cx textarea#tokens{font-family:Manrope,sans-serif}
+.cx .btn.line2{background:transparent;box-shadow:none;border:1px solid rgba(255,255,255,.28)}
+.cx .side{top:120px;background:linear-gradient(200deg,rgba(194,23,95,.22),rgba(255,255,255,.03) 60%)}
+.cx .side h4{font:500 22px Manrope,sans-serif;letter-spacing:-.4px;margin:34px 0 8px}
+.cx .side .facts li{padding:16px 0;font-size:16px}.cx .kv{font-size:15px}
+.cx .side h4[data-canary-state]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--up);margin-right:10px;vertical-align:2px;animation:beat 1.8s ease-in-out infinite}
+/* docs: sticky index, wide reading column, proof rows like the stat rows */
+.cx .docs{display:grid;grid-template-columns:260px minmax(0,1fr);gap:80px;align-items:start;padding-bottom:40px}
+.cx .docs aside{position:sticky;top:130px;display:grid;gap:4px;font-size:16px}
+.cx .docs aside a{padding:9px 0 9px 18px;border-left:1px solid var(--line);color:var(--muted);transition:color .2s,border-color .2s}
+.cx .docs aside a:hover,.cx .docs aside a.cur{color:#fff;border-color:var(--signal)}
+.cx .docs article h2{font-weight:400;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.5px;margin:0 0 16px;padding-top:70px;scroll-margin-top:60px}
+.cx .docs article h2:first-child{padding-top:0}
+.cx .docs article p,.cx .docs article li{font-size:17px;line-height:1.7;color:var(--muted);max-width:760px}
+.cx .docs article ul{padding-left:20px}.cx .docs article li{margin:8px 0}.cx .docs article li::marker{color:var(--signal)}
+.cx .docs code{color:#fff;background:rgba(255,46,136,.14);padding:1px 6px;border-radius:5px;font-family:inherit}
+.cx table.px{font-size:17px;margin-top:18px}.cx table.px td{padding:20px 0;color:#fff}.cx table.px td:last-child a{color:var(--signal)}
+@media(max-width:960px){.hero.cx-hero.page-hero{padding:120px 18px 44px}.cx .appgrid{grid-template-columns:1fr}.cx .panel,.cx .side{padding:26px}.cx .side{position:static}
+  .cx .docs{grid-template-columns:1fr;gap:30px}.cx .docs aside{position:static;grid-auto-flow:column;overflow-x:auto;gap:18px;white-space:nowrap;padding-bottom:8px}.cx .docs aside a{border-left:0;padding:6px 0;border-bottom:1px solid transparent}.cx .docs aside a.cur{border-color:var(--signal)}
+  .cx table.px td{display:block;padding:6px 0;border:0;text-align:left!important}.cx table.px tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}}
+header.top:not(.open) .drawer{border:0!important}
