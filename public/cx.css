@@ -202,3 +202,4 @@ h1,h2,h3,.cx h2,.cx-hero h1,.cta h2,.card h3,.cx .panel h3,.chk h3,.cx .docs art
 .hero.cx-hero.page-hero{padding-top:130px}
 @media(max-width:960px){.perch{width:110px;height:110px}.hero.cx-hero.page-hero{padding-top:96px}}
 .cta.pic::before{background:linear-gradient(90deg,rgba(0,0,0,.96) 36%,rgba(0,0,0,.6) 58%,rgba(0,0,0,0) 84%)}
+.cta.pic img{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 66%);mask-image:linear-gradient(90deg,transparent 30%,#000 66%)}
