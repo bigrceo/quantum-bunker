@@ -7,7 +7,7 @@ d.querySelectorAll('h1,h2,.state').forEach(split);
 // 2. pictures wipe open; section rules draw themselves
 d.querySelectorAll('.ph,.panes,.film,.cta,.plate').forEach(e=>e.classList.add('wipe'));
 d.querySelectorAll('section,.stats,.band,.duo,.calc').forEach(e=>e.classList.add('rule'));
-const seen=()=>{for(const e of d.querySelectorAll('h1,h2,.state,.wipe,.rule')){if(e.classList.contains('on'))continue;const r=e.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0)e.classList.add('on')}};
+const seen=()=>{for(const e of d.querySelectorAll('h1,h2,.state,.wipe,.rule')){const r=e.getBoundingClientRect(),on=e.classList.contains('on');if(!on&&r.top<innerHeight*.9&&r.bottom>0)e.classList.add('on');else if(on&&(r.bottom<-40||r.top>innerHeight+40))e.classList.remove('on')}};
 // 3. scroll progress line
 const bar=d.createElement('i');bar.className='prog';d.body.appendChild(bar);
 const prog=()=>{const h=R.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};

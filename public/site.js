@@ -11,9 +11,24 @@
   for (const e of document.querySelectorAll('[data-addr]')) e.textContent = b[e.dataset.addr];
   addEventListener('scroll', () => document.getElementById('top')?.classList.toggle('s', scrollY > 30), { passive: true });
 })();
-/* Reveal on scroll: anything marked .blurin or .reveal gets .in once it enters the viewport. */
+/* Reveal on scroll, and again each time: .in comes off once the element has fully left the viewport. */
 (() => {
-  const show = () => { for (const e of document.querySelectorAll('.blurin:not(.in),.reveal:not(.in)')) { const r = e.getBoundingClientRect(); if (r.top < innerHeight * 0.94 && r.bottom > 0) e.classList.add('in'); } };
+  const show = () => { for (const e of document.querySelectorAll('.blurin,.reveal')) { const r = e.getBoundingClientRect(), on = e.classList.contains('in');
+    if (!on && r.top < innerHeight * 0.94 && r.bottom > 0) e.classList.add('in');
+    else if (on && (r.bottom < -40 || r.top > innerHeight + 40)) e.classList.remove('in'); } };
   addEventListener('scroll', show, { passive: true }); addEventListener('resize', show); addEventListener('load', show);
   let n = 0; const t = setInterval(() => { show(); if (++n > 40) clearInterval(t); }, 150); show();
 })();
+/* Scroll scrub: each picture gets --sc from -1 (entering from below) to 1 (leaving above). */
+(() => {
+  const els = [...document.querySelectorAll('.edge-bg img,.cta img,.stick img,.hero .bird')];
+  let tick = 0;
+  const run = () => { tick = 0; for (const e of els) { const r = (e.closest('.edge,.cta,.rail,.hero') || e).getBoundingClientRect();
+    const p = ((innerHeight / 2) - (r.top + r.height / 2)) / (innerHeight / 2 + r.height / 2);
+    e.style.setProperty('--sc', Math.max(-1, Math.min(1, p)).toFixed(3)); } };
+  const req = () => { if (!tick) tick = requestAnimationFrame(run); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); run();
+})();
+/* The hero film never stays paused. */
+(() => { const v = document.getElementById('hv'); if (!v) return; const go = () => v.play().catch(() => {});
+  v.addEventListener('pause', go); document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); }); addEventListener('focus', go); go(); })();

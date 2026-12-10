@@ -57,3 +57,15 @@ table.px{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}tabl
 .chk-row{display:flex;gap:10px;margin-top:22px}.chk-row input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:0}.chk-row input:focus{border-color:var(--signal)}
 .chk-out{margin-top:18px!important;color:#fff!important;min-height:1.5em}
 @media(max-width:960px){.build{grid-template-columns:1fr;gap:40px}.snip{font-size:12.5px}}
+
+/* Hero: one subject only. The canary sits on the right, small, over plain black. */
+.hero::before{background:linear-gradient(180deg,transparent 70%,var(--bg))!important}
+.hero .bird{position:absolute;z-index:-3;right:max(10px,calc((100vw - 1200px)/2 - 10px));top:50%;width:min(520px,40vw);aspect-ratio:1;translate:0 calc(-50% + var(--sc,0) * 70px);scale:calc(1 - var(--sc,0) * .08);animation:float 7s ease-in-out infinite;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.hero .bird video{position:static;width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;display:block}
+@keyframes float{0%,100%{transform:translateY(-8px) rotate(-.6deg)}50%{transform:translateY(8px) rotate(.6deg)}}
+@media(max-width:960px){.hero .bird{right:50%;translate:50% 0;top:84px;width:min(300px,62vw)}.hero video{object-position:center}.hero::before{background:linear-gradient(180deg,transparent 60%,var(--bg))!important}}
+/* Scroll-linked pictures: they turn and drift with the page, and keep their own slow motion. */
+.edge-bg img,.cta img,.stick img{rotate:calc(var(--sc,0) * 9deg);scale:calc(1.16 + var(--sc,0) * .14);translate:calc(var(--sc,0) * -5%) calc(var(--sc,0) * 4%);will-change:rotate,scale,translate}
+.cta img{animation:edgepan 20s ease-in-out infinite alternate}
+.stick{overflow:hidden}
+.hero h1{max-width:660px}.rail .stick{border-radius:18px}
