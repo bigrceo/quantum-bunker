@@ -105,7 +105,22 @@ if ($("app")) (async () => {
     document.querySelectorAll<HTMLElement>("[data-step]").forEach((e, i) => { e.dataset.state = i < n || n === 3 ? "done" : i === n ? "now" : "todo"; });
     set("guide", GUIDE[n]); document.documentElement.dataset.stage = String(n);
   }
+  // Watchlist: any Elysium wallet, kept in this browser, with its armed state read from the contract.
+  const WL = "canary:watch:v1";
+  const wl = (): string[] => { try { return JSON.parse(localStorage.getItem(WL) || "[]"); } catch { return []; } };
+  async function watch() {
+    const el = $("watch"); if (!el) return;
+    const mine = acct ? acct.toLowerCase() : "", list = [...new Set([...(acct ? [acct as string] : []), ...wl()].map((x) => x.toLowerCase()))];
+    if (!list.length) { el.innerHTML = '<li class="empty">Add any Elysium wallet to see if it is armed.</li>'; return; }
+    const rows = await Promise.all(list.map(async (a) => { try { const [, toks, at] = await pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [a as Address] }) as [Hex, Address[], bigint]; return { a, armed: at > 0n, n: toks.length }; } catch { return { a, armed: false, n: 0 }; } }));
+    el.innerHTML = rows.map((r) => `<li><a href="${B.explorer}/address/${r.a}" target="_blank" rel="noopener">${short(r.a)}${r.a === mine ? " · you" : ""}</a><b class="${r.armed ? "ok" : ""}">${r.armed ? `Armed · ${r.n}` : "Not armed"}</b>${r.a === mine ? "" : `<button type="button" data-rm="${r.a}" aria-label="Remove">×</button>`}</li>`).join("");
+  }
+  $("watchAdd")?.addEventListener("submit", (e) => { e.preventDefault(); const i = $("watchAddr") as HTMLInputElement, a = (i.value || "").trim().toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(a)) { msg("That is not a wallet address.", true); return; } localStorage.setItem(WL, JSON.stringify([...new Set([...wl(), a])].slice(-12))); i.value = ""; msg(""); watch(); });
+  $("watch")?.addEventListener("click", (e) => { const a = (e.target as HTMLElement).dataset?.rm; if (!a) return; localStorage.setItem(WL, JSON.stringify(wl().filter((x) => x !== a))); watch(); });
+
   async function refresh() {
+    watch();
     ring = load(); const v = ring ? active(ring) : null;
     show("step-key", !v); show("step-vault", !!v); stage(false);
     set("connect", acct ? short(acct) : "Connect wallet");

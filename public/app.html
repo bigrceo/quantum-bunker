@@ -4,64 +4,98 @@
 <meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=29"><link rel="stylesheet" href="/bunker.css?v=29"><link rel="stylesheet" href="/cx.css?v=29"><script src="/brand.js?v=29"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=31"><link rel="stylesheet" href="/bunker.css?v=31"><link rel="stylesheet" href="/cx.css?v=31"><script src="/brand.js?v=31"></script></head><body>
 <header data-nav></header>
-<div class="hero mix sub-hero">
-  <div class="hero-pic" aria-hidden="true"><img src="/img/canary.jpg" alt=""></div>
-  <h1 class="now">Arm your wallet <em>before you need it.</em></h1>
-  <p class="sub blurin d2">Your vault key is created in this browser and never leaves it. Download the backup before you deposit anything.</p>
-</div>
-<div class="wrap cx" id="app">
-  <ol class="flow blurin">
-    <li data-step><i>1</i><div><b>Create your vault key</b><span>In this browser, with a backup file</span></div></li>
-    <li data-step id="stepConnect"><i>2</i><div><b>Connect your wallet</b><span>The one you want to protect</span></div></li>
-    <li data-step><i>3</i><div><b>Arm your tokens</b><span>One approval per token</span></div></li>
-    <li data-step><i>4</i><div><b>Protected</b><span>Escape is automatic if the canary moves</span></div></li>
-  </ol>
-  <p id="guide" class="guide" role="status"></p>
-  <div class="appgrid">
-    <div>
-      <div class="panel" id="step-key">
-        <h3>Open your vault</h3>
-        <p>One click creates a hash-based key and its vault id. A backup file downloads right away.</p>
-        <div class="row"><button class="btn" id="newKey" type="button">Create my vault key</button><label class="link">Restore a backup<input id="restore" type="file" accept="application/json" hidden></label></div>
-      </div>
-      <div id="step-vault" hidden>
-        <div class="panel">
-          <h3>Arm your wallet</h3>
-          <p>List the tokens to protect, one address per line. You approve the contract for each, then sign once. They stay in your wallet until the canary moves.</p>
-          <textarea id="tokens" spellcheck="false" aria-label="Token addresses">0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</textarea>
-          <p class="kv" id="armState">Not armed yet</p>
-          <div class="row"><button class="btn" id="arm" type="button">Arm</button><button class="btn line2" id="now" type="button">Escape now</button><button class="link" id="disarm" type="button" hidden>Disarm</button></div>
-        </div>
-        <div class="panel">
-          <h3>Deposit HYPE</h3>
-          <p>Native HYPE cannot be approved, so it goes into your vault directly.</p>
-          <label class="line"><input id="amt" inputmode="decimal" placeholder="0.0" aria-label="HYPE amount"><small>HYPE</small></label>
-          <div class="row"><button class="btn" id="deposit" type="button">Deposit</button></div>
-        </div>
-        <div class="panel">
-          <h3>Withdraw</h3>
-          <p>Your vault key signs once, in this browser. Whatever stays rolls into a fresh vault with a new key, and a new backup downloads.</p>
-          <label class="line"><input id="wamt" inputmode="decimal" placeholder="0.0" aria-label="Amount"><small>amount</small></label>
-          <label class="line"><input id="wtoken" style="font-size:15px" placeholder="Token address, empty for HYPE" spellcheck="false" aria-label="Token address"></label>
-          <div class="row"><button class="btn line2" id="withdraw" type="button">Withdraw to my wallet</button></div>
-        </div>
-      </div>
-      <p id="msg" role="status"></p><a id="lasttx" target="_blank" rel="noopener" hidden></a>
+<div class="apx" id="app">
+  <aside class="apx-side">
+    <div class="apx-brand"><b>Canary</b><span>v0.1</span></div>
+    <button class="btn" id="connect" type="button">Connect wallet</button>
+    <h4>Watchlist</h4>
+    <ul class="apx-list num" id="watch"></ul>
+    <form id="watchAdd" class="apx-add"><input id="watchAddr" placeholder="Add a wallet, 0x…" autocomplete="off" spellcheck="false" aria-label="Wallet address"><button type="submit" aria-label="Add">+</button></form>
+    <h4>Audit</h4>
+    <dl class="apx-kv num">
+      <div><dt>Private key</dt><dd class="ok">Destroyed</dd></div>
+      <div><dt>Contract owner</dt><dd class="ok">None</dd></div>
+      <div><dt>Upgradeable</dt><dd class="ok">No</dd></div>
+      <div><dt>Pausable</dt><dd class="ok">No</dd></div>
+    </dl>
+    <h4>Contracts</h4>
+    <dl class="apx-kv num">
+      <div><dt>Watch</dt><dd><a data-x="bunker" target="_blank" rel="noopener"></a></dd></div>
+      <div><dt>Vaults</dt><dd><a data-x="vault" target="_blank" rel="noopener"></a></dd></div>
+      <div><dt>Canary</dt><dd><a data-x="canary" target="_blank" rel="noopener"></a></dd></div>
+    </dl>
+  </aside>
+  <main class="apx-main">
+    <div class="apx-title"><h1 class="now" data-canary-state>The canary is alive</h1><p data-canary-sub>Reading the canary from Elysium.</p></div>
+    <div class="term" data-monitor>
+    <div class="term-bar num">
+      <div class="term-id"><b>Canary wallet</b><a data-x="canary" target="_blank" rel="noopener"></a></div>
+      <dl><div><dt>Balance</dt><dd data-canary-bal>…</dd></div><div><dt>Baseline</dt><dd data-mon-base>…</dd></div><div><dt>Elysium block</dt><dd data-canary-block>…</dd></div><div><dt>Last reading</dt><dd data-canary-ago>…</dd></div><div><dt>Status</dt><dd class="ok" data-mon-status>Alive</dd></div></dl>
     </div>
-    <aside class="side">
-      <button class="btn" id="connect" type="button" style="width:100%">Connect wallet</button>
-      <h4 data-canary-state>The canary is alive</h4>
-      <p class="kv" data-canary-ago>reading Elysium…</p>
-      <h4>Your vault</h4>
-      <p class="kv">Vault id <b id="vaultId">create a key first</b></p>
-      <ul class="facts num" id="vaultRows" style="margin-top:12px"></ul>
-      <div class="row"><button class="link" id="backup" type="button">Download backup again</button></div>
-      <h4>Contracts</h4>
-      <ul class="facts num"><li><span>QBunker</span><a data-x="bunker" target="_blank" rel="noopener"></a></li><li><span>QVault</span><a data-x="vault" target="_blank" rel="noopener"></a></li><li><span>Canary</span><a data-x="canary" target="_blank" rel="noopener"></a></li></ul>
-    </aside>
+    <div class="term-main">
+      <div class="term-chart">
+        <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="mfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2E88" stop-opacity=".3"/><stop offset="1" stop-color="#FF2E88" stop-opacity="0"/></linearGradient></defs>
+          <g class="grid"></g><path class="area" fill="url(#mfill)"/><path class="line" fill="none" stroke="#FF2E88" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <line class="base" x1="0" x2="1000" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+          <line class="cross" y1="0" y2="400" stroke="rgba(255,255,255,.35)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>
+        </svg>
+        <div class="term-y num" data-mon-y></div><div class="term-x num" data-mon-x></div>
+        <span class="tagv now num" data-mon-bal></span><span class="tagv bl">Baseline</span>
+        <div class="tip num" data-mon-tip hidden></div>
+        <p class="term-note">If the line ever drops under the baseline, someone derived the key.</p>
+      </div>
+      
+    </div>
+    <table class="term-feed num"><thead><tr><th>Age</th><th>Block</th><th>Balance</th><th>vs baseline</th><th>Reading</th></tr></thead><tbody data-mon-feed></tbody></table>
   </div>
+
+  </main>
+  <aside class="apx-act">
+    <ol class="flow">
+      <li data-step><i>1</i><div><b>Create your vault key</b><span>In this browser, with a backup file</span></div></li>
+      <li data-step id="stepConnect"><i>2</i><div><b>Connect your wallet</b><span>The one you want to protect</span></div></li>
+      <li data-step><i>3</i><div><b>Arm your tokens</b><span>One approval per token</span></div></li>
+      <li data-step><i>4</i><div><b>Protected</b><span>Escape is automatic if the canary moves</span></div></li>
+    </ol>
+    <p id="guide" class="guide" role="status"></p>
+    <div class="panel" id="step-key">
+      <h3>Open your vault</h3>
+      <p>One click creates a hash-based key and its vault id. A backup file downloads right away.</p>
+      <div class="row"><button class="btn" id="newKey" type="button">Create my vault key</button><label class="link">Restore a backup<input id="restore" type="file" accept="application/json" hidden></label></div>
+    </div>
+    <div id="step-vault" hidden>
+      <div class="panel">
+        <h3>Arm your wallet</h3>
+        <p>Tokens to protect, one address per line. They stay in your wallet until the canary moves.</p>
+        <textarea id="tokens" spellcheck="false" aria-label="Token addresses">0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</textarea>
+        <p class="kv" id="armState">Not armed yet</p>
+        <div class="row"><button class="btn" id="arm" type="button">Arm</button><button class="btn line2" id="now" type="button">Escape now</button><button class="link" id="disarm" type="button" hidden>Disarm</button></div>
+      </div>
+      <div class="panel">
+        <h3>Your vault</h3>
+        <p class="kv">Vault id <b id="vaultId">create a key first</b></p>
+        <ul class="facts num" id="vaultRows"></ul>
+        <div class="row"><button class="link" id="backup" type="button">Download backup again</button></div>
+      </div>
+      <div class="panel">
+        <h3>Deposit HYPE</h3>
+        <p>Native HYPE cannot be approved, so it goes into your vault directly.</p>
+        <label class="line"><input id="amt" inputmode="decimal" placeholder="0.0" aria-label="HYPE amount"><small><img class="hy" src="/img/hype.svg" alt="HYPE"></small></label>
+        <div class="row"><button class="btn" id="deposit" type="button">Deposit</button></div>
+      </div>
+      <div class="panel">
+        <h3>Withdraw</h3>
+        <p>Your vault key signs once, in this browser. What stays rolls into a fresh vault, and a new backup downloads.</p>
+        <label class="line"><input id="wamt" inputmode="decimal" placeholder="0.0" aria-label="Amount"><small>amount</small></label>
+        <label class="line"><input id="wtoken" style="font-size:14px" placeholder="Token address, empty for HYPE" spellcheck="false" aria-label="Token address"></label>
+        <div class="row"><button class="btn line2" id="withdraw" type="button">Withdraw to my wallet</button></div>
+      </div>
+    </div>
+    <p id="msg" role="status"></p><a id="lasttx" target="_blank" rel="noopener" hidden></a>
+  </aside>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=29"></script><script src="/site.js?v=29"></script><script src="/motion.js?v=29"></script></body></html>
+<script src="/app.js?v=31"></script><script src="/site.js?v=31"></script><script src="/motion.js?v=31"></script></body></html>

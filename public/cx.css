@@ -278,3 +278,37 @@ header.top.s{background:rgba(0,0,0,.92)}
 #stepConnect[data-state=now]{cursor:pointer}
 .guide{margin:0 0 34px;font-size:17px;color:#fff;min-height:1.5em}
 @media(max-width:960px){.flow{grid-template-columns:1fr 1fr}.flow li,.flow li+li{padding:14px 10px 14px 0}.hero.mix:not(.sub-hero){padding-top:0}}
+
+/* ---- App terminal (three columns, after the tools trenchers use): watchlist, monitor, actions. */
+.apx{display:grid;grid-template-columns:260px minmax(0,1fr) 390px;gap:0;padding-top:84px;min-height:100vh;border-bottom:1px solid rgba(255,255,255,.07)}
+.apx-side,.apx-act{padding:22px;position:sticky;top:84px;align-self:start;height:calc(100vh - 84px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}
+.apx-side{border-right:1px solid rgba(255,255,255,.07)}.apx-act{border-left:1px solid rgba(255,255,255,.07)}
+.apx-brand{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}.apx-brand b{font:600 17px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.apx-brand span{font-size:12px;color:var(--dim)}
+.apx-side .btn{width:100%;height:42px;font-size:14px}
+.apx h4{font:500 12px Inter,sans-serif;color:var(--dim);margin:26px 0 8px;letter-spacing:0}
+.apx-list{list-style:none;margin:0;padding:0;font-size:13px}
+.apx-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.apx-list li a{color:#fff;margin-right:auto}.apx-list li a:hover{color:var(--signal)}.apx-list b{font-weight:400;color:var(--dim)}.apx-list b.ok{color:#5BE3A0}
+.apx-list button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:15px;padding:0 2px}.apx-list button:hover{color:#fff}
+.apx-list .empty{color:var(--dim);border:0;line-height:1.45}
+.apx-add{display:flex;gap:6px;margin-top:10px}.apx-add input{flex:1;min-width:0;background:rgba(255,255,255,.05);border:0;border-radius:8px;color:#fff;font:inherit;font-size:13px;padding:9px 10px;outline:0}.apx-add input:focus{background:rgba(255,255,255,.09)}
+.apx-add button{width:34px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}.apx-add button:hover{background:var(--signal)}
+.apx-kv{margin:0;font-size:13px}.apx-kv div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.apx-kv dt{color:var(--dim)}.apx-kv dd{margin:0}.apx-kv a{color:#fff}.apx-kv a:hover{color:var(--signal)}.apx .ok{color:#5BE3A0}
+.apx-main{padding:22px;min-width:0}
+.apx-title{margin-bottom:18px}.apx-title h1{font-size:34px!important;letter-spacing:-.04em;line-height:1.05;margin:0}.apx-title p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.apx .term-main{grid-template-columns:1fr}.apx .term-chart{height:calc(100vh - 500px);min-height:300px}
+.apx .flow{grid-template-columns:1fr;margin-bottom:10px}.apx .flow li,.apx .flow li+li{padding:11px 0 11px 14px;border-top:0;border-left:2px solid rgba(255,255,255,.12);gap:12px}
+.apx .flow i{font-size:15px;width:12px}.apx .flow b{font-size:14px}.apx .flow span{font-size:12px}
+.apx .flow li[data-state=now]{border-color:var(--signal)}.apx .flow li[data-state=done]{border-color:#5BE3A0}
+.apx .guide{font-size:14px;margin:14px 0 6px;color:#fff}
+.apx .panel{background:none;border-radius:0;padding:22px 0 0;margin-top:22px!important;border-top:1px solid rgba(255,255,255,.07);overflow:visible}
+.apx .panel::after{display:none}
+.apx .panel h3{font-size:18px!important;margin:0 0 6px}.apx .panel>p{font-size:13px;margin:0 0 14px;color:var(--muted)}
+.apx .row{margin-top:14px;gap:8px}.apx .btn{height:40px;padding:0 16px;font-size:14px}
+.apx .line{height:46px}.apx .line input{font-size:20px!important}
+.apx textarea#tokens{min-height:66px;font-size:13px}
+.apx #msg{font-size:13px}
+html[data-stage="0"] .apx #step-vault,html[data-stage="1"] .apx #step-vault .panel:nth-child(n+3){opacity:.45}
+@media(max-width:1180px){.apx{grid-template-columns:220px minmax(0,1fr) 340px}}
+@media(max-width:960px){.apx{display:block;padding-top:72px}.apx-side,.apx-act{position:static;height:auto;border:0;border-bottom:1px solid rgba(255,255,255,.07)}.apx .term-chart{height:250px}}
