@@ -1,0 +1,101 @@
+/* Canary on the Cryonix system: Manrope 400, black ground, one glow colour, big gradient picture cards,
+   stat rows with hairlines, two-tone headings. House rules kept: logo-only nav, no pills, no mono labels. */
+:root{--bg:#000;--signal:#FF2E88;--deep:#C2175F;--line:rgba(255,255,255,.12);--muted:rgba(240,240,240,.78);--dim:rgba(240,240,240,.5)}
+body{background:#000;font:400 16px/1.7 Manrope,Inter,Arial,sans-serif;letter-spacing:-.2px}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif}
+.wrap,.top-in{max-width:1380px;padding-left:30px;padding-right:30px}
+footer[data-site]{max-width:1380px;padding-left:30px;padding-right:30px}
+
+/* nav */
+.top-in{height:100px}
+header.top.s{background:rgba(0,0,0,.72)}
+.top .brand .logo{width:34px;height:34px}
+.top nav{gap:44px;font-size:16px;color:#fff}.top nav a{opacity:.72}.top nav a:hover,.top nav a[aria-current]{opacity:1}
+.btn{height:59px;padding:0 32px;border-radius:60px;background:var(--signal);color:#fff;font:500 18px/1 Manrope,sans-serif;letter-spacing:-.2px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 24px rgba(120,0,50,.45)}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 24px rgba(120,0,50,.35),0 14px 50px rgba(255,46,136,.5)}
+.btn.ghost{background:transparent;box-shadow:none;border:1px solid rgba(255,255,255,.22);color:#fff}.btn.ghost:hover{border-color:#fff;box-shadow:none}
+.btn.sm{height:48px;padding:0 24px;font-size:16px}
+.tag,.label{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.tag::before{content:"";width:9px;height:9px;background:var(--signal);transform:rotate(45deg);box-shadow:0 0 14px var(--signal);animation:beat 2.4s ease-in-out infinite}
+
+/* headings: weight 400, the second half fades to grey like the template */
+.cx h2,.cx-hero h1,.cta h2{font-weight:400;letter-spacing:-.5px;line-height:1.2;margin:18px 0 0}
+.cx h2,.cta h2{font-size:clamp(32px,3.7vw,52px)}
+.cx h2 em,.cta h2 em,.cx-hero h1 em{font-style:normal;color:transparent;background:linear-gradient(277deg,rgba(255,255,255,.42) 4%,#fff 78%);-webkit-background-clip:text;background-clip:text}
+.cx section{padding:60px 0;margin:0;border:0}
+.cx section.rule::before,.cx section.rule::after{display:none}
+
+/* hero */
+.hero.cx-hero{align-items:center;text-align:center;justify-content:flex-start;min-height:auto;padding:190px 30px 0;overflow:hidden;isolation:isolate}
+.hero.cx-hero::before{background:none!important}
+.cx-hero h1{font-size:clamp(40px,4.5vw,64px);letter-spacing:-2.5px;max-width:760px;margin:26px 0 20px}
+.cx-hero h1 em{color:transparent!important;background:linear-gradient(270deg,rgba(255,255,255,.55),#fff 50%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text}
+.cx-hero p.sub{font-size:16px;line-height:1.7;max-width:500px;color:#fff;opacity:.86;margin:0 0 34px}
+.cx-hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cx-hero .trust{justify-content:center;margin:0 0 70px;position:relative;z-index:2}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.glow.g1{top:-300px;left:50%;width:1500px;height:520px;margin-left:-750px;background:radial-gradient(closest-side,rgba(255,46,136,.34),transparent);filter:blur(40px);animation:breath 9s ease-in-out infinite}
+.glow.g2{top:-120px;left:50%;width:700px;height:300px;margin-left:-350px;background:radial-gradient(closest-side,rgba(255,120,180,.22),transparent);filter:blur(60px);animation:breath 7s ease-in-out infinite reverse}
+.stage{position:relative;width:min(560px,78vw);aspect-ratio:1;margin:26px auto -30px}
+.glow.g3{inset:18% -45% -10%;z-index:0;background:radial-gradient(closest-side,rgba(255,46,136,.5),rgba(194,23,95,.18) 55%,transparent);filter:blur(70px);animation:breath 6s ease-in-out infinite}
+.hero.cx-hero .bird{position:absolute;inset:0;right:auto;top:0;width:100%;translate:0 calc(var(--sc,0) * 60px);scale:calc(1 - var(--sc,0) * .06);z-index:1}
+@keyframes breath{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+
+/* about: state on the left, big live readings on the right */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;padding-top:90px!important}
+.about h2::before{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:var(--up);margin-right:.36em;vertical-align:.2em;animation:beat 1.8s ease-in-out infinite}
+[data-canary=dead] .about h2::before{background:var(--signal)}
+.about p{font-size:18px;color:var(--muted);max-width:420px;margin:18px 0 0}
+.stats2{list-style:none;margin:0;padding:0}
+.stats2 li{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.stats2 li:first-child{padding-top:0}
+.stats2 b{font-weight:400;font-size:clamp(30px,3.2vw,46px);letter-spacing:-1px;line-height:1.1}.stats2 b.sm{font-size:clamp(22px,2vw,28px)}
+.stats2 b a{color:#fff}.stats2 b a:hover{color:var(--signal)}
+.stats2 span{font-size:18px;color:var(--muted);text-align:right}
+
+/* section heads */
+.cx .shead{align-items:end;margin-bottom:60px}.cx .lead{font-size:16px;color:var(--muted);max-width:420px}
+.chead{text-align:center;margin:0 auto 60px;max-width:640px}.chead p{color:var(--muted);margin:22px auto 0;max-width:420px}
+
+/* picture cards: pink gradient fill at 108deg, picture above, words at the bottom */
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.card{position:relative;grid-column:span 3;min-height:432px;border-radius:20px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:28px;background:linear-gradient(118deg,rgba(194,23,95,.95) 0%,rgba(120,10,56,.42) 46%,rgba(40,4,20,.5) 100%)}
+.card.wide{grid-column:1/-1}.card.third{grid-column:span 2;min-height:400px}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;border:1px solid rgba(255,255,255,.1);-webkit-mask:linear-gradient(160deg,#000,transparent 55%);mask:linear-gradient(160deg,#000,transparent 55%);pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 82%)}
+.card img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;z-index:-2;mix-blend-mode:screen;opacity:.95;rotate:calc(var(--sc,0) * 5deg);scale:calc(1.06 + var(--sc,0) * .1);translate:calc(var(--sc,0) * -3%) calc(var(--sc,0) * 3%);animation:drift 16s ease-in-out infinite alternate;will-change:transform,rotate,scale}
+.card.wide img{object-position:center 30%}
+.card:nth-child(even) img{animation-duration:21s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(-1.5%,-1%) scale(1)}to{transform:translate(1.5%,1.5%) scale(1.06)}}
+.card h3{font-weight:500;font-size:clamp(24px,2.3vw,32px);letter-spacing:-.5px;line-height:1.28;margin:0 0 10px}
+.card p{margin:0;color:rgba(255,255,255,.86);max-width:460px;line-height:1.6}.card p a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+.card:hover img{animation-play-state:running;filter:brightness(1.15)}
+
+/* why a canary band */
+.cx .edge{padding:170px 0 180px}
+.edge-bg img{opacity:.6}
+.edge .state{font-family:Manrope,sans-serif;font-weight:400;letter-spacing:-.5px}
+
+/* builders */
+.snip{border-color:var(--line)}
+.chk h3{font-weight:500;font-size:28px}.chk-row input{font-family:Manrope,sans-serif}
+
+/* faq, cta, footer */
+.cx .faq{max-width:900px;margin:0 auto}.cx .faq summary{font-size:22px;letter-spacing:-.4px}.cx .faq details{padding:26px 0}
+.cta{border:0;border-radius:20px;background:linear-gradient(108deg,rgba(194,23,95,.9),rgba(90,8,44,.35));min-height:420px;margin-top:60px}
+.cta img{opacity:.75;mix-blend-mode:screen;object-position:80% 40%}
+.cta::before{background:linear-gradient(90deg,rgba(0,0,0,.78) 22%,rgba(0,0,0,.05))}
+footer[data-site]{font-size:15px}
+
+@media(max-width:960px){
+  .about{grid-template-columns:1fr;gap:40px}.card,.card.third{grid-column:1/-1;min-height:380px}
+  .hero.cx-hero{padding:130px 18px 0;justify-content:flex-start;min-height:auto}
+  .hero.cx-hero .bird{right:auto;top:0;width:100%;translate:0 0}
+  .cx-hero h1{letter-spacing:-1.4px}.stage{width:min(360px,84vw);margin-top:10px}
+  .cx-hero .trust{margin-bottom:40px}.top-in{height:72px}.stats2 span{font-size:15px}
+  .wrap,.top-in,footer[data-site]{padding-left:18px;padding-right:18px}.cx section{padding:44px 0}.cx .edge{padding:110px 0}
+}
+@media(prefers-reduced-motion:reduce){.glow,.card img,.tag::before{animation:none}}
+body::before,body::after{display:none}
+.mo .cx .rule::before{display:none}
+header.top.s{border-color:transparent}
