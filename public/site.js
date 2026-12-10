@@ -21,7 +21,7 @@
 })();
 /* Scroll scrub: each picture gets --sc from -1 (entering from below) to 1 (leaving above). */
 (() => {
-  const els = [...document.querySelectorAll('.edge-bg img,.cta img,.stick img,.card img,.hero .bird')];
+  const els = [...document.querySelectorAll('.edge-bg img,.cta img,.stick img,.card img,.hero .bird,.hero-pic')];
   let tick = 0;
   const run = () => { tick = 0; for (const e of els) { const r = (e.closest('.edge,.cta,.rail,.card,.hero') || e).getBoundingClientRect();
     const p = ((innerHeight / 2) - (r.top + r.height / 2)) / (innerHeight / 2 + r.height / 2);

@@ -133,3 +133,48 @@ header.top.s{border-color:transparent}
   .cx .docs{grid-template-columns:1fr;gap:30px}.cx .docs aside{position:static;grid-auto-flow:column;overflow-x:auto;gap:18px;white-space:nowrap;padding-bottom:8px}.cx .docs aside a{border-left:0;padding:6px 0;border-bottom:1px solid transparent}.cx .docs aside a.cur{border-color:var(--signal)}
   .cx table.px td{display:block;padding:6px 0;border:0;text-align:left!important}.cx table.px tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}}
 header.top:not(.open) .drawer{border:0!important}
+
+/* ---- Mix: the first site's type and layout (Inter Tight, left-aligned, text lists) with the glow,
+   pink buttons and big live rows kept from the template. Site pictures: the perched canary and the vault only. */
+body{font:400 16px/1.55 Inter,Arial,sans-serif;letter-spacing:-.02em}
+h1,h2,h3,.cx h2,.cx-hero h1,.cta h2,.card h3,.cx .panel h3,.chk h3,.cx .docs article h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.04em}
+.cx h2,.cta h2{line-height:1.06}
+.cx h2 em,.cta h2 em{background:none;color:rgba(255,255,255,.5);-webkit-background-clip:border-box;background-clip:border-box}
+.btn{font-family:Inter,sans-serif;font-weight:500;height:52px;padding:0 26px;font-size:16px}.btn.sm{height:42px;padding:0 20px;font-size:15px}
+.top nav{font-size:15px;gap:34px}.top-in{height:84px}
+.wrap,.top-in,footer[data-site]{max-width:1256px}
+.cx-hero h1{font-size:clamp(38px,4.6vw,62px);letter-spacing:-.045em;line-height:1.05}
+.cx-hero h1 em{background:none!important;color:var(--signal)!important}
+.stats2 b{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.04em}
+.cx .line input{font-family:"Inter Tight",Inter,sans-serif}
+
+.hero.mix{align-items:flex-start;text-align:left;justify-content:center;min-height:100vh;padding:130px 28px 90px max(28px,calc((100vw - 1200px)/2 + 28px));overflow:hidden;isolation:isolate}
+.hero.mix::before{background:linear-gradient(90deg,#000 22%,rgba(0,0,0,.35) 52%,transparent 70%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 72%,#000)!important;z-index:-2}
+.hero.mix h1{font-size:clamp(40px,5.4vw,74px);line-height:1.03;max-width:680px;margin:22px 0 22px;letter-spacing:-.045em}
+.hero.mix h1 em{font-style:normal;color:var(--signal)}
+.hero.mix p.sub{max-width:500px;font-size:17px;color:rgba(255,255,255,.84);margin:0 0 32px}
+.hero.mix .ctas{display:flex;gap:12px;flex-wrap:wrap}.hero.mix .trust{justify-content:flex-start}
+.hero.mix .glow.g1{left:auto;right:-200px;top:auto;bottom:-260px;width:1100px;height:560px;margin:0;z-index:-4;opacity:.8}
+.hero-pic{position:absolute;z-index:-3;right:max(-60px,calc((100vw - 1500px)/2));top:50%;width:min(900px,64vw);aspect-ratio:2400/1357;translate:0 calc(-50% + var(--sc,0) * 60px);overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 56% 50%,#000 55%,transparent);mask-image:radial-gradient(ellipse 62% 66% at 56% 50%,#000 55%,transparent)}
+.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:perch 26s ease-in-out infinite alternate,glowb 7s ease-in-out infinite}
+.hero-pic .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,220,236,.55) 50%,transparent 58%);background-size:300% 100%;mix-blend-mode:overlay;animation:sheen 9s linear infinite}
+@keyframes perch{from{transform:scale(1.03) translate(-1.2%,.6%) rotate(-.4deg)}to{transform:scale(1.12) translate(1.4%,-1%) rotate(.5deg)}}
+@keyframes glowb{0%,100%{filter:brightness(.96)}50%{filter:brightness(1.12)}}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+.dust{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.6px 1.6px at 12% 20%,rgba(255,125,180,.8),transparent 60%),radial-gradient(2.2px 2.2px at 64% 74%,rgba(255,125,180,.55),transparent 60%),radial-gradient(1.2px 1.2px at 82% 34%,rgba(255,190,220,.8),transparent 60%),radial-gradient(2px 2px at 38% 58%,rgba(255,125,180,.45),transparent 60%),radial-gradient(1.4px 1.4px at 92% 88%,rgba(255,190,220,.6),transparent 60%);background-size:420px 380px;animation:dust 34s linear infinite;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 60%);mask-image:linear-gradient(90deg,transparent 30%,#000 60%)}
+@keyframes dust{from{background-position:0 0}to{background-position:-420px -760px}}
+
+.cx.mix .about{padding-top:70px!important}
+.edge.plain{padding:150px 0 160px!important;position:relative}
+.glow.g4{left:50%;top:50%;width:900px;height:420px;margin:-210px 0 0 -450px;background:radial-gradient(closest-side,rgba(255,46,136,.26),transparent);filter:blur(50px);animation:breath 8s ease-in-out infinite}
+.cx.mix .rail{align-items:start}.cx.mix .steps2 h3,.cx.mix .rules h3{font-size:24px}
+.cta.plain{background:linear-gradient(108deg,rgba(194,23,95,.55),rgba(60,6,30,.3));isolation:isolate;position:relative}
+.cta.plain::before{display:none}.cta.plain .glow.g4{left:78%;z-index:-1}
+@media(max-width:960px){
+  .hero.mix{padding:0 18px 60px;justify-content:flex-end;min-height:100svh}
+  .hero.mix::before{background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 20%,transparent 34%,rgba(0,0,0,.9) 58%,#000)!important}
+  .hero-pic{right:-22%;top:74px;width:140%;translate:0 0}.hero.mix h1{font-size:clamp(34px,9.4vw,46px)}
+  .top-in{height:72px}.edge.plain{padding:100px 0!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-pic img,.hero-pic .sheen,.dust{animation:none}}
+@media(max-width:960px){.hero-pic{right:-12%;top:62px;width:118%}.hero.mix h1{margin-top:14px}}
