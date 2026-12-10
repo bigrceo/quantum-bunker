@@ -259,3 +259,22 @@ h1,h2,h3,.cx h2,.cx-hero h1,.cta h2,.card h3,.cx .panel h3,.chk h3,.cx .docs art
 @keyframes rowin{from{background:rgba(255,46,136,.16)}to{background:transparent}}
 @media(max-width:960px){.term-main{grid-template-columns:1fr}.term-audit{border-left:0;border-top:1px solid rgba(255,255,255,.07)}.term-chart{height:250px;margin:14px 62px 30px 14px}.term-bar{gap:16px;padding:14px}.term-bar dl{margin:0;gap:18px}.term-feed th,.term-feed td{padding-left:14px;padding-right:8px}.term-feed th:nth-child(4),.term-feed td:nth-child(4){display:none}.term-note{display:none}.term-x span:nth-child(even){display:none}}
 .term-audit div[hidden]{display:none!important}
+
+/* HYPE mark instead of the word */
+.hy{width:1em;height:1em;vertical-align:-.14em;margin-right:.36em;border-radius:50%}
+/* hero: no dead space before the terminal */
+.hero.mix:not(.sub-hero){min-height:0;padding-top:170px;padding-bottom:70px}
+.cx.mix .mon{padding-top:20px!important}
+header.top.s{background:rgba(0,0,0,.92)}
+/* vault: guided setup */
+.flow{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.flow li{display:flex;gap:14px;align-items:flex-start;padding:18px 18px 18px 0;border-top:2px solid rgba(255,255,255,.12);transition:border-color .4s,opacity .4s}
+.flow li+li{padding-left:18px}
+.flow i{font:600 22px "Inter Tight",Inter,sans-serif;font-style:normal;color:rgba(255,255,255,.35);line-height:1.1}
+.flow b{display:block;font:600 16px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.flow span{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.flow li[data-state=todo]{opacity:.5}
+.flow li[data-state=now]{border-color:var(--signal)}.flow li[data-state=now] i{color:var(--signal)}
+.flow li[data-state=done]{border-color:#5BE3A0}.flow li[data-state=done] i{color:#5BE3A0}
+#stepConnect[data-state=now]{cursor:pointer}
+.guide{margin:0 0 34px;font-size:17px;color:#fff;min-height:1.5em}
+@media(max-width:960px){.flow{grid-template-columns:1fr 1fr}.flow li,.flow li+li{padding:14px 10px 14px 0}.hero.mix:not(.sub-hero){padding-top:0}}

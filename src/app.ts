@@ -40,7 +40,7 @@ async function canary() {
     document.documentElement.dataset.canary = dead ? "dead" : "alive";
     for (const e of document.querySelectorAll("[data-canary-state]")) e.textContent = dead ? "The canary has moved" : "The canary is alive";
     for (const e of document.querySelectorAll("[data-canary-sub]")) e.textContent = dead ? "Classical keys are broken. Armed wallets can be evacuated now." : (nonce === 0 ? "Its key was destroyed. It has never sent a transaction." : `${nonce} transactions sent.`);
-    for (const e of document.querySelectorAll("[data-canary-bal]")) e.textContent = fmt(bal as bigint, 18, 3) + " HYPE";
+    for (const e of document.querySelectorAll("[data-canary-bal]")) e.innerHTML = `<img class="hy" src="/img/hype.svg" alt="HYPE">${fmt(bal as bigint, 18, 3)}`;
     for (const e of document.querySelectorAll<HTMLElement>("[data-armed]")) { const n = Number(armed); e.hidden = n === 0; const b = e.querySelector("b"); if (b) b.textContent = String(n); }
     for (const e of document.querySelectorAll("[data-canary-block]")) e.textContent = Number(block).toLocaleString("en-US");
     for (const e of document.querySelectorAll("[data-canary-tx]")) e.textContent = String(nonce);
@@ -98,9 +98,16 @@ if ($("app")) (async () => {
     } catch (e: any) { msg((e?.message || "Connection refused").slice(0, 140), true); }
   }
 
+  // Guided setup: which step the visitor is on, read from real state (key in this browser, wallet, armed on chain).
+  const GUIDE = ["Start here: create your vault key. One click, and the backup file downloads.", "Key ready. Connect the wallet you want to protect.", "Last step: pick the tokens to protect and press Arm.", "You are protected. If the canary moves, your armed tokens escape to your vault."];
+  function stage(armed: boolean) {
+    const v = ring ? active(ring) : null, n = !v ? 0 : !acct ? 1 : !armed ? 2 : 3;
+    document.querySelectorAll<HTMLElement>("[data-step]").forEach((e, i) => { e.dataset.state = i < n || n === 3 ? "done" : i === n ? "now" : "todo"; });
+    set("guide", GUIDE[n]); document.documentElement.dataset.stage = String(n);
+  }
   async function refresh() {
     ring = load(); const v = ring ? active(ring) : null;
-    show("step-key", !v); show("step-vault", !!v);
+    show("step-key", !v); show("step-vault", !!v); stage(false);
     set("connect", acct ? short(acct) : "Connect wallet");
     if (!v) return;
     set("vaultId", short(v.vaultId)); ($("vaultId") as HTMLElement).title = v.vaultId;
@@ -112,11 +119,11 @@ if ($("app")) (async () => {
     if (acct) {
       const [vid, , at] = await pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [acct] }) as [Hex, Address[], bigint];
       const armed = at > 0n; set("armState", armed ? `Armed since ${new Date(Number(at) * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })} → vault ${short(vid)}` : "Not armed yet");
-      show("disarm", armed);
+      show("disarm", armed); stage(armed);
     }
   }
 
-  $("connect")?.addEventListener("click", connect);
+  $("connect")?.addEventListener("click", connect); $("stepConnect")?.addEventListener("click", connect);
   $("newKey")?.addEventListener("click", () => {
     const b = new Uint8Array(32); crypto.getRandomValues(b);
     ring = ring || { seed: bytesToHex(b), next: 0, vaults: [] }; mint(ring);

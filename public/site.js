@@ -44,18 +44,18 @@
   const W = 1000, H = 400, SPAN = 72000, pts = []; let baseline = 0, hover = null;
   const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   const top = () => baseline * 1.6, y = (v) => H - Math.min(top(), v) / top() * H * 0.94 - H * 0.03;
-  const NS = 'http://www.w3.org/2000/svg';
+  const NS = 'http://www.w3.org/2000/svg', HY = '<img class="hy" src="/img/hype.svg" alt="HYPE">';
   const setup = () => { grid.innerHTML = ''; const ys = $('[data-mon-y]'); ys.innerHTML = '';
     for (let k = 1; k <= 4; k++) { const v = top() * k / 5, l = document.createElementNS(NS, 'line'); l.setAttribute('x1', 0); l.setAttribute('x2', W); l.setAttribute('y1', y(v)); l.setAttribute('y2', y(v)); l.setAttribute('stroke', 'rgba(255,255,255,.055)'); l.setAttribute('vector-effect', 'non-scaling-stroke'); grid.appendChild(l);
       const s = document.createElement('span'); s.textContent = fmt(v); s.style.top = (y(v) / H * 100) + '%'; ys.appendChild(s); }
     base.setAttribute('y1', y(baseline)); base.setAttribute('y2', y(baseline)); chart.style.setProperty('--by', (y(baseline) / H * 100) + '%'); };
   const feed = $('[data-mon-feed]');
   const row = (p) => { const tr = document.createElement('tr'); tr.dataset.t = p.t; const d = baseline ? (p.v - baseline) / baseline * 100 : 0;
-    tr.innerHTML = '<td data-age></td><td>' + p.b.toLocaleString('en-US') + '</td><td>' + fmt(p.v) + ' HYPE</td><td>' + (Math.abs(d) < 0.0005 ? 'at baseline' : (d > 0 ? '+' : '') + d.toFixed(2) + '%') + '</td><td class="' + (p.dead ? 'bad' : 'ok') + '">' + (p.dead ? 'Key derived' : 'Untouched') + '</td>';
+    tr.innerHTML = '<td data-age></td><td>' + p.b.toLocaleString('en-US') + '</td><td>' + HY + fmt(p.v) + '</td><td>' + (Math.abs(d) < 0.0005 ? 'at baseline' : (d > 0 ? '+' : '') + d.toFixed(2) + '%') + '</td><td class="' + (p.dead ? 'bad' : 'ok') + '">' + (p.dead ? 'Key derived' : 'Untouched') + '</td>';
     feed.prepend(tr); while (feed.children.length > 6) feed.lastChild.remove(); };
   addEventListener('canary', (e) => { const d = e.detail, t = Date.now(); if (!baseline) { baseline = d.bal; setup(); }
     pts.push({ t, v: d.bal, b: d.block, dead: d.dead }); while (pts.length > 80) pts.shift(); row(pts[pts.length - 1]);
-    for (const el of document.querySelectorAll('[data-mon-base]')) el.textContent = baseline.toLocaleString('en-US', { maximumFractionDigits: 3 }) + ' HYPE';
+    for (const el of document.querySelectorAll('[data-mon-base]')) el.innerHTML = HY + baseline.toLocaleString('en-US', { maximumFractionDigits: 3 });
     $('[data-mon-bal]').textContent = fmt(d.bal); const st = $('[data-mon-status]'); st.textContent = d.dead ? 'Key derived' : 'Alive'; st.className = d.dead ? 'bad' : 'ok'; });
   chart.addEventListener('pointermove', (e) => { const r = chart.getBoundingClientRect(); hover = (e.clientX - r.left) / r.width; });
   chart.addEventListener('pointerleave', () => { hover = null; });
@@ -71,5 +71,5 @@
     const tip = $('[data-mon-tip]');
     if (hover == null) { cross.setAttribute('visibility', 'hidden'); tip.hidden = true; } else { const t = now - SPAN * (1 - hover); let p = null; for (const q of pts) if (q.t <= t) p = q;
       cross.setAttribute('visibility', 'visible'); cross.setAttribute('x1', hover * W); cross.setAttribute('x2', hover * W);
-      tip.hidden = !p; if (p) { tip.style.left = (hover * 100) + '%'; tip.dataset.side = hover > 0.7 ? 'l' : 'r'; tip.innerHTML = '<b>' + fmt(p.v) + ' HYPE</b><span>' + hh(t) + ' · block ' + p.b.toLocaleString('en-US') + '</span>'; } } };
+      tip.hidden = !p; if (p) { tip.style.left = (hover * 100) + '%'; tip.dataset.side = hover > 0.7 ? 'l' : 'r'; tip.innerHTML = '<b>' + HY + fmt(p.v) + '</b><span>' + hh(t) + ' · block ' + p.b.toLocaleString('en-US') + '</span>'; } } };
   draw(); })();

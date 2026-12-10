@@ -4,7 +4,7 @@
 <meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=28"><link rel="stylesheet" href="/bunker.css?v=28"><link rel="stylesheet" href="/cx.css?v=28"><script src="/brand.js?v=28"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=29"><link rel="stylesheet" href="/bunker.css?v=29"><link rel="stylesheet" href="/cx.css?v=29"><script src="/brand.js?v=29"></script></head><body>
 <header data-nav></header>
 <div class="hero mix sub-hero">
   <div class="hero-pic" aria-hidden="true"><img src="/img/canary.jpg" alt=""></div>
@@ -12,6 +12,13 @@
   <p class="sub blurin d2">Your vault key is created in this browser and never leaves it. Download the backup before you deposit anything.</p>
 </div>
 <div class="wrap cx" id="app">
+  <ol class="flow blurin">
+    <li data-step><i>1</i><div><b>Create your vault key</b><span>In this browser, with a backup file</span></div></li>
+    <li data-step id="stepConnect"><i>2</i><div><b>Connect your wallet</b><span>The one you want to protect</span></div></li>
+    <li data-step><i>3</i><div><b>Arm your tokens</b><span>One approval per token</span></div></li>
+    <li data-step><i>4</i><div><b>Protected</b><span>Escape is automatic if the canary moves</span></div></li>
+  </ol>
+  <p id="guide" class="guide" role="status"></p>
   <div class="appgrid">
     <div>
       <div class="panel" id="step-key">
@@ -57,4 +64,4 @@
   </div>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=28"></script><script src="/site.js?v=28"></script><script src="/motion.js?v=28"></script></body></html>
+<script src="/app.js?v=29"></script><script src="/site.js?v=29"></script><script src="/motion.js?v=29"></script></body></html>
