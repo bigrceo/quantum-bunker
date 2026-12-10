@@ -7,7 +7,7 @@ declare global { interface Window { BRAND: any; ethereum?: any } }
 const B = window.BRAND;
 const CHAIN = { id: B.chainId, name: "Elysium", nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 }, rpcUrls: { default: { http: [B.rpc] } } } as const;
 const ZERO = "0x0000000000000000000000000000000000000000" as Address;
-const pub = createPublicClient({ chain: CHAIN as any, transport: http(B.rpc) });
+const pub = createPublicClient({ chain: CHAIN as any, transport: http(B.rpc, { batch: true }) });
 
 const bunkerAbi = parseAbi([
   "function canaryDead() view returns (bool)", "function armedCount() view returns (uint256)", "function baseline() view returns (uint256)",
@@ -50,7 +50,7 @@ async function canary() {
 }
 let last = 0;
 setInterval(() => { for (const e of document.querySelectorAll("[data-canary-ago]")) e.textContent = last ? `checked ${Math.max(1, Math.round((Date.now() - last) / 1000))}s ago` : "reading Elysium…"; }, 1000);
-canary(); setInterval(canary, document.querySelector('[data-monitor]') ? 4000 : 15000);
+canary(); setInterval(canary, document.querySelector('[data-monitor]') ? 6000 : 15000);
 
 // ---------------------------------------------------------------- check any wallet (home)
 $("chk")?.addEventListener("submit", async (e) => {
