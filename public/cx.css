@@ -178,3 +178,19 @@ h1,h2,h3,.cx h2,.cx-hero h1,.cta h2,.card h3,.cx .panel h3,.chk h3,.cx .docs art
 }
 @media(prefers-reduced-motion:reduce){.hero-pic img,.hero-pic .sheen,.dust{animation:none}}
 @media(max-width:960px){.hero-pic{right:-12%;top:62px;width:118%}.hero.mix h1{margin-top:14px}}
+
+/* ---- Minimal pass: no eyebrow labels, no status dots, flat buttons, one quiet glow. */
+.tag,.label,.step{display:none!important}
+.about h2::before,.watch h2::before,.cx .side h4[data-canary-state]::before{display:none!important}
+.btn{background:var(--signal);box-shadow:none;height:48px;padding:0 22px;border-radius:10px;font:500 15px/1 Inter,sans-serif;letter-spacing:-.01em;transition:background .2s,border-color .2s}
+.btn:hover{background:#ff4a99;box-shadow:none;transform:none!important}
+.btn.ghost,.cx .btn.line2{background:transparent;border:1px solid rgba(255,255,255,.2);box-shadow:none}.btn.ghost:hover,.cx .btn.line2:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
+.btn.sm{height:38px;padding:0 16px;font-size:14px;border-radius:9px}
+.hero.mix h1{margin-top:0}
+.hero.mix .glow.g1{opacity:.45;animation:none}
+.hero.mix::before{background:linear-gradient(180deg,transparent 72%,#000)!important}
+.hero.mix .bird{right:max(20px,calc((100vw - 1200px)/2 + 10px));width:min(460px,36vw)}
+.glow.g4{opacity:.6;animation:none}
+.faq summary::after{color:rgba(255,255,255,.5)}
+.cx .docs article li::marker{color:rgba(255,255,255,.4)}
+@media(max-width:960px){.hero.mix{padding-top:330px;justify-content:flex-start}.hero.mix .bird{right:50%;translate:50% 0;top:78px;width:min(250px,58vw)}}

@@ -4,11 +4,11 @@
 <meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20"><link rel="stylesheet" href="/bunker.css?v=20"><link rel="stylesheet" href="/cx.css?v=20"><script src="/brand.js?v=20"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=21"><link rel="stylesheet" href="/bunker.css?v=21"><link rel="stylesheet" href="/cx.css?v=21"><script src="/brand.js?v=21"></script></head><body>
 <header data-nav></header>
 <div class="hero cx-hero page-hero">
   <i class="glow g1" aria-hidden="true"></i><i class="glow g2" aria-hidden="true"></i>
-  <span class="tag blurin">The vault</span>
+  
   <h1 class="now">Arm your wallet <em>before you need it.</em></h1>
   <p class="sub blurin d2">Your vault key is created in this browser and never leaves it. Download the backup before you deposit anything.</p>
 </div>
@@ -16,26 +16,26 @@
   <div class="appgrid">
     <div>
       <div class="panel" id="step-key">
-        <span class="step">Step 1</span><h3>Open your vault</h3>
+        <h3>Open your vault</h3>
         <p>One click creates a hash-based key and its vault id. A backup file downloads right away.</p>
         <div class="row"><button class="btn" id="newKey" type="button">Create my vault key</button><label class="link">Restore a backup<input id="restore" type="file" accept="application/json" hidden></label></div>
       </div>
       <div id="step-vault" hidden>
         <div class="panel">
-          <span class="step">Step 2</span><h3>Arm your wallet</h3>
+          <h3>Arm your wallet</h3>
           <p>List the tokens to protect, one address per line. You approve the contract for each, then sign once. They stay in your wallet until the canary moves.</p>
           <textarea id="tokens" spellcheck="false" aria-label="Token addresses">0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</textarea>
           <p class="kv" id="armState">Not armed yet</p>
           <div class="row"><button class="btn" id="arm" type="button">Arm</button><button class="btn line2" id="now" type="button">Escape now</button><button class="link" id="disarm" type="button" hidden>Disarm</button></div>
         </div>
         <div class="panel">
-          <span class="step">Native HYPE</span><h3>Deposit HYPE</h3>
+          <h3>Deposit HYPE</h3>
           <p>Native HYPE cannot be approved, so it goes into your vault directly.</p>
           <label class="line"><input id="amt" inputmode="decimal" placeholder="0.0" aria-label="HYPE amount"><small>HYPE</small></label>
           <div class="row"><button class="btn" id="deposit" type="button">Deposit</button></div>
         </div>
         <div class="panel">
-          <span class="step">Post-quantum signature</span><h3>Withdraw</h3>
+          <h3>Withdraw</h3>
           <p>Your vault key signs once, in this browser. Whatever stays rolls into a fresh vault with a new key, and a new backup downloads.</p>
           <label class="line"><input id="wamt" inputmode="decimal" placeholder="0.0" aria-label="Amount"><small>amount</small></label>
           <label class="line"><input id="wtoken" style="font-size:15px" placeholder="Token address, empty for HYPE" spellcheck="false" aria-label="Token address"></label>
@@ -58,4 +58,4 @@
   </div>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=20"></script><script src="/site.js?v=20"></script><script src="/motion.js?v=20"></script></body></html>
+<script src="/app.js?v=21"></script><script src="/site.js?v=21"></script><script src="/motion.js?v=21"></script></body></html>

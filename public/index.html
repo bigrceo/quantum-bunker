@@ -2,15 +2,13 @@
 <title>BRAND · Post-quantum vault for Hyperliquid bags</title>
 <meta name="description" content="A canary wallet with a destroyed key sits on Elysium. The day it moves, classical keys are broken and every armed wallet escapes to a vault only a post-quantum signature can open.">
 <meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
-<link rel="preload" as="image" href="/img/canary.jpg"><link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/img/bird.jpg"><link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20"><link rel="stylesheet" href="/bunker.css?v=20"><link rel="stylesheet" href="/cx.css?v=20"><script src="/brand.js?v=20"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=21"><link rel="stylesheet" href="/bunker.css?v=21"><link rel="stylesheet" href="/cx.css?v=21"><script src="/brand.js?v=21"></script></head><body>
 <header data-nav></header>
 <div class="hero mix">
-  <div class="hero-pic" aria-hidden="true"><img src="/img/canary.jpg" alt=""><i class="sheen"></i></div>
+  <div class="bird" aria-hidden="true"><video id="hv" src="/bird.mp4" poster="/img/bird.jpg" autoplay muted loop playsinline preload="auto"></video></div>
   <i class="glow g1" aria-hidden="true"></i>
-  <div class="dust" aria-hidden="true"></div>
-  <span class="tag blurin">Live on Elysium</span>
   <h1>The quantum canary <em>for your Hyperliquid bags.</em></h1>
   <p class="sub blurin d2">A canary wallet with a destroyed key sits on Elysium. The day it moves, classical keys are broken, and every armed wallet escapes to a vault only a post-quantum signature can open.</p>
   <div class="ctas blurin d3"><a class="btn" href="/app">Arm your wallet →</a><a class="btn ghost" href="#canary">Watch the canary</a></div>
@@ -20,7 +18,7 @@
 
 <section id="canary" class="about">
   <div class="blurin">
-    <span class="tag">The canary</span>
+    
     <h2 data-canary-state>The canary is alive</h2>
     <p data-canary-sub>Reading the canary from Elysium.</p>
   </div>
@@ -33,11 +31,11 @@
   </ul>
 </section>
 
-<section class="edge plain"><i class="glow g4" aria-hidden="true"></i><span class="tag blurin" style="display:flex;justify-content:center">Why a canary</span>
+<section class="edge plain"><i class="glow g4" aria-hidden="true"></i>
 <p class="state blurin">Nobody will announce the day a quantum computer can derive a private key. <span>So one wallet holds HYPE with no key left to spend it. If that HYPE ever moves, someone derived the key, and the contract knows before you do.</span></p></section>
 
 <section>
-  <div class="shead blurin"><div><span class="tag">What it does</span><h2>Three moves, <em>all on chain.</em></h2></div><p class="lead">One contract watches the canary. One contract holds the vaults. Neither has an owner.</p></div>
+  <div class="shead blurin"><div><h2>Three moves, <em>all on chain.</em></h2></div><p class="lead">One contract watches the canary. One contract holds the vaults. Neither has an owner.</p></div>
   <div class="rail">
     <div class="stick blurin"><img src="/img/vault.jpg" alt="" loading="lazy"></div>
     <div class="steps2">
@@ -50,7 +48,7 @@
 </section>
 
 <section>
-  <div class="shead blurin"><div><span class="tag">Built in</span><h2>Built to hold <em>when keys break.</em></h2></div><p class="lead">Read the contracts: every line below is enforced by code, not by us.</p></div>
+  <div class="shead blurin"><div><h2>Built to hold <em>when keys break.</em></h2></div><p class="lead">Read the contracts: every line below is enforced by code, not by us.</p></div>
   <ul class="rules blurin">
     <li><h3>A key a quantum computer cannot forge</h3><p>Withdrawals need a one-time hash-based signature, checked on chain. Each key signs once, then the vault rolls to a fresh key.</p></li>
     <li><h3>Nobody can redirect an escape</h3><p>The trigger is public, the destination is not negotiable. An escape can only land in the vault you chose.</p></li>
@@ -60,7 +58,7 @@
 </section>
 
 <section id="build">
-  <div class="shead blurin"><div><span class="tag">A primitive, not an app</span><h2>One call. <em>Any contract can read the canary.</em></h2></div><p class="lead">The canary is public state on Elysium. A wallet, a vault or a lending market can pause, exit or warn the moment classical keys fall.</p></div>
+  <div class="shead blurin"><div><h2>One call. <em>Any contract can read the canary.</em></h2></div><p class="lead">The canary is public state on Elysium. A wallet, a vault or a lending market can pause, exit or warn the moment classical keys fall.</p></div>
   <div class="build">
     <div class="blurin"><pre class="snip">interface ICanary {
   function canaryDead() external view returns (bool);
@@ -80,7 +78,7 @@ modifier whileKeysHold() {
 </section>
 
 <section id="faq">
-  <div class="shead blurin"><div><span class="tag">Questions</span><h2>The exact <em>rules.</em></h2></div><p class="lead">Short answers. The docs have the long ones.</p></div>
+  <div class="shead blurin"><div><h2>The exact <em>rules.</em></h2></div><p class="lead">Short answers. The docs have the long ones.</p></div>
   <div class="faq blurin">
     <details><summary>What happens to my tokens while I am armed?</summary><p>Nothing. They stay in your wallet. Arming records where they should go and gives the contract an approval it can only use to move them into your own vault.</p></details>
     <details><summary>Who can trigger my escape?</summary><p>Anyone, but only after the canary has moved. Before that, the call reverts. You can also evacuate yourself at any time with Escape now.</p></details>
@@ -94,4 +92,4 @@ modifier whileKeysHold() {
 <div class="cta plain blurin"><i class="glow g4" aria-hidden="true"></i><h2>Arm it <em>before you need it.</em></h2><p>Two minutes, one approval per token. Your bags stay in your wallet until the canary moves.</p><div><a class="btn" href="/app">Arm your wallet →</a></div></div>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=20"></script><script src="/site.js?v=20"></script><script src="/motion.js?v=20"></script></body></html>
+<script src="/app.js?v=21"></script><script src="/site.js?v=21"></script><script src="/motion.js?v=21"></script></body></html>
