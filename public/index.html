@@ -1,17 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BRAND · Post-quantum vault for Hyperliquid bags</title>
 <meta name="description" content="A canary wallet with a destroyed key sits on Elysium. The day it moves, classical keys are broken and every armed wallet escapes to a vault only a post-quantum signature can open.">
-<meta property="og:title" content="The quantum canary for your Hyperliquid bags."><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
+<meta property="og:title" content="Is your wallet quantum-exposed?"><meta property="og:description" content="A canary watches classical keys on Elysium. The day it moves, armed wallets escape to a post-quantum vault."><meta property="og:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://canary-hl.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070106">
 <link rel="preload" as="image" href="/img/bird.jpg"><link rel="icon" href="/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@400;500&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=32"><link rel="stylesheet" href="/bunker.css?v=32"><link rel="stylesheet" href="/cx.css?v=32"><script src="/brand.js?v=32"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=34"><link rel="stylesheet" href="/bunker.css?v=34"><link rel="stylesheet" href="/cx.css?v=34"><script src="/brand.js?v=34"></script></head><body>
 <header data-nav></header>
 <div class="hero mix">
   <div class="bird" aria-hidden="true"><video id="hv" src="/bird.mp4" poster="/img/bird.jpg" autoplay muted loop playsinline preload="auto"></video></div>
   <i class="glow g1" aria-hidden="true"></i>
-  <h1>The quantum canary <em>for your Hyperliquid bags.</em></h1>
-  <p class="sub blurin d2">A canary wallet with a destroyed key sits on Elysium. The day it moves, classical keys are broken, and every armed wallet escapes to a vault only a post-quantum signature can open.</p>
-  <div class="ctas blurin d3"><a class="btn" href="/app">Arm your wallet →</a><a class="btn ghost" href="#canary">Watch the canary</a></div>
+  <h1>Is your wallet <em>quantum-exposed?</em></h1>
+  <p class="sub blurin d2">Every transaction you sign publishes your public key. A quantum computer needs nothing else. Canary watches for the day it happens on Elysium, and moves your Hyperliquid bags to a post-quantum vault.</p>
+  <form id="chk" class="hchk blurin d3"><input id="chkAddr" placeholder="Paste a wallet address, 0x…" autocomplete="off" spellcheck="false" aria-label="Wallet address"><button class="btn" type="submit">Check exposure</button></form>
+  <div id="chkOut" class="hres" aria-live="polite"></div>
   <p class="trust blurin d3"><a data-x="bunker" target="_blank" rel="noopener">Contracts verified ↗</a><a data-x="github" target="_blank" rel="noopener">Open source ↗</a><a href="/docs#proof">Proven on chain ↗</a><span>No owner, no admin key</span></p>
 </div>
 <div class="wrap cx mix">
@@ -91,9 +92,7 @@ modifier whileKeysHold() {
   require(!CANARY.canaryDead(), "keys are broken");
   _;
 }</pre><p class="trust" style="margin-top:18px"><a data-x="bunker" target="_blank" rel="noopener">Read the contract ↗</a><a data-x="github" target="_blank" rel="noopener">Source ↗</a></p></div>
-    <form id="chk" class="chk blurin"><h3>Is a wallet armed?</h3><p>Paste any Elysium address. The answer is read from the contract in your browser.</p>
-      <div class="chk-row"><input id="chkAddr" placeholder="0x…" autocomplete="off" spellcheck="false" aria-label="Wallet address"><button class="btn" type="submit">Check</button></div>
-      <p id="chkOut" class="chk-out" aria-live="polite"></p></form>
+    
   </div>
 </section>
 
@@ -112,4 +111,4 @@ modifier whileKeysHold() {
 <div class="cta pic blurin"><img src="/img/ribbon.jpg" alt="" loading="lazy"><h2>Arm it <em>before you need it.</em></h2><p>Two minutes, one approval per token. Your bags stay in your wallet until the canary moves.</p><div><a class="btn" href="/app">Arm your wallet →</a></div></div>
 </div>
 <footer data-site></footer>
-<script src="/app.js?v=32"></script><script src="/site.js?v=32"></script><script src="/motion.js?v=32"></script></body></html>
+<script src="/app.js?v=34"></script><script src="/site.js?v=34"></script><script src="/motion.js?v=34"></script></body></html>

@@ -52,18 +52,33 @@ let last = 0;
 setInterval(() => { for (const e of document.querySelectorAll("[data-canary-ago]")) e.textContent = last ? `checked ${Math.max(1, Math.round((Date.now() - last) / 1000))}s ago` : "reading Elysium…"; }, 1000);
 canary(); setInterval(canary, document.querySelector('[data-monitor]') ? 6000 : 15000);
 
-// ---------------------------------------------------------------- check any wallet (home)
+// ---------------------------------------------------------------- quantum exposure check (home)
+// An account's public key is on chain as soon as it has signed one transaction: that is what a quantum computer needs.
+const balAbi = parseAbi(["function balanceOf(address) view returns (uint256)"]);
+const HYI = '<img class="hy" src="/img/hype.svg" alt="HYPE">';
 $("chk")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const a = (($("chkAddr") as HTMLInputElement).value || "").trim(), out = $("chkOut")!;
-  if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { out.textContent = "That is not a wallet address."; return; }
-  out.textContent = "Reading Elysium…";
+  if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { out.innerHTML = '<p class="res-wait">That is not a wallet address.</p>'; return; }
+  out.innerHTML = '<p class="res-wait">Reading Elysium…</p>';
   try {
-    const [vid, tokens, at] = await pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [a as Address] }) as [Hex, Address[], bigint];
-    if (!at || at === 0n) { out.textContent = "Not armed. If the canary moves, this wallet stays where it is."; return; }
-    const d = new Date(Number(at) * 1000).toISOString().slice(0, 10);
-    out.textContent = `Armed since ${d}. ${tokens.length} token${tokens.length === 1 ? "" : "s"} will escape to vault ${short(vid)}.`;
-  } catch { out.textContent = "Elysium did not answer. Try again."; }
+    const A = a as Address;
+    const [nonce, code, bal, usdc, esc] = await Promise.all([
+      pub.getTransactionCount({ address: A }), pub.getCode({ address: A }), pub.getBalance({ address: A }),
+      pub.readContract({ address: B.usdc, abi: balAbi, functionName: "balanceOf", args: [A] }) as Promise<bigint>,
+      pub.readContract({ address: B.bunker, abi: bunkerAbi, functionName: "escapeOf", args: [A] }) as Promise<[Hex, Address[], bigint]>,
+    ]);
+    if (code && code !== "0x") { out.innerHTML = '<div class="res"><h3>This is a contract, not a wallet.</h3><p>Contracts have no private key to derive. Check the wallet that controls it.</p></div>'; return; }
+    const armed = esc[2] > 0n, exposed = nonce > 0;
+    const risk = [bal > 0n ? HYI + fmt(bal, 18, 3) : "", usdc > 0n ? fmt(usdc, 6, 2) + " USDC" : ""].filter(Boolean).join(" · ");
+    const head = !exposed ? "Not exposed yet." : armed ? "Exposed, and armed." : "Exposed.";
+    const why = !exposed ? "This wallet has never sent a transaction on Elysium, so its public key is not on chain. Its first transaction will publish it."
+      : `This wallet has signed ${nonce.toLocaleString("en-US")} transaction${nonce === 1 ? "" : "s"} on Elysium. Each one published its public key, and that is all a quantum computer needs to derive the private key.`;
+    const share = "https://x.com/intent/post?text=" + encodeURIComponent(exposed ? "My wallet's public key is already on chain. A quantum computer needs nothing else.\n\nCheck yours:\n" + location.host : "My wallet's public key is not on chain yet. Most are.\n\nCheck yours:\n" + location.host);
+    out.innerHTML = `<div class="res" data-state="${!exposed ? "safe" : armed ? "armed" : "exposed"}"><h3>${head}</h3><p>${why}</p>
+      <dl class="num"><div><dt>Public key</dt><dd>${exposed ? "On chain" : "Not on chain"}</dd></div><div><dt>Transactions signed</dt><dd>${exposed ? nonce.toLocaleString("en-US") : "None"}</dd></div>${risk ? `<div><dt>Held on Elysium</dt><dd>${risk}</dd></div>` : ""}<div><dt>Escape armed</dt><dd>${armed ? "Yes, " + esc[1].length + " token" + (esc[1].length === 1 ? "" : "s") : "No"}</dd></div></dl>
+      <div class="row">${armed ? "" : '<a class="btn" href="/app">Arm this wallet →</a>'}<a class="btn ghost" href="${share}" target="_blank" rel="noopener">Share on X</a></div></div>`;
+  } catch { out.innerHTML = '<p class="res-wait">Elysium did not answer. Try again.</p>'; }
 });
 
 // ---------------------------------------------------------------- keyring

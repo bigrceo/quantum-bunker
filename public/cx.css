@@ -317,3 +317,18 @@ html[data-stage="0"] .apx #step-vault,html[data-stage="1"] .apx #step-vault .pan
 .mon-cta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
 .cx .docs article pre.snip{margin:14px 0 0;max-width:760px}.cx .docs article li b{color:#fff;font-weight:500}
 .cx table.px td:first-child code{white-space:nowrap}
+
+/* hero exposure check */
+.hchk{display:flex;gap:8px;max-width:560px;width:100%;margin:0 0 8px}
+.hchk input{flex:1;min-width:0;height:52px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font:inherit;font-size:16px;padding:0 16px;outline:0;transition:border-color .2s,background .2s}
+.hchk input:focus{border-color:var(--signal);background:rgba(255,255,255,.1)}.hchk .btn{height:52px;white-space:nowrap}
+.hres{max-width:560px;width:100%}.res-wait{color:var(--muted);margin:12px 0 0;font-size:15px}
+.res{margin-top:18px;padding:22px;background:#0b0b0e;border-radius:14px;border-left:3px solid var(--signal);animation:resin .5s ease-out}
+.res[data-state=safe],.res[data-state=armed]{border-left-color:#5BE3A0}
+.res h3{font-size:26px;margin:0 0 8px}.res p{margin:0 0 16px;color:var(--muted);font-size:15px;max-width:none}
+.res dl{margin:0;font-size:14px}.res dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}.res dt{color:var(--dim)}.res dd{margin:0;color:#fff}
+.res .row{margin-top:16px}
+@keyframes resin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero.mix h1{max-width:640px}
+.cx .build{grid-template-columns:1fr}
+@media(max-width:620px){.hchk{flex-direction:column}.hchk .btn{width:100%}}
